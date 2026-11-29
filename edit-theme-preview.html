@@ -245,7 +245,7 @@ function themePreview(){
   themeTimer=setTimeout(()=>{
     const fr=$('themeFrame');if(!fr||!doc)return;
     const c=doc.cloneNode(true);applyThemeTo(c,theme);
-    c.documentElement.classList.add('pm-intro-seen','pm-hero-go');
+    c.documentElement.classList.add('pm-intro-seen','pm-hero-go');const sc=c.createElement('script');sc.textContent="window.addEventListener('load',function(){setTimeout(function(){var y=parent.__pvY;if(y==null){var s=document.querySelector('.pm-tabs');y=s?s.offsetTop-4:0}window.scrollTo(0,y);window.addEventListener('scroll',function(){parent.__pvY=window.scrollY},{passive:true})},350)})";c.body.appendChild(sc);
     const b=c.createElement('base');b.href=SITE_BASE;c.head.insertBefore(b,c.head.firstChild);
     fr.srcdoc='<!doctype html>\n'+c.documentElement.outerHTML;
   },350);
@@ -330,7 +330,7 @@ async function load(){
     });
   });
   items.forEach(i=>i.orig=sig(i));
-  setupGlobals();parseSlides();parseTheme();renderTheme();themePreview();
+  setupGlobals();parseSlides();parseTheme();renderTheme();window.__pvY=null;themePreview();
   render();
   await loadBranches();renderBranches();
   $('login').classList.add('hidden');$('app').classList.remove('hidden');$('bar').classList.remove('hidden');
