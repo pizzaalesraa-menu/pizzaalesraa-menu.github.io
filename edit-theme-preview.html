@@ -80,7 +80,7 @@ details.card>summary{font-weight:800;font-size:16px;cursor:pointer;min-height:28
 <details class="card" id="themeCard" open>
 <summary>🎨 الألوان والخطوط والشكل</summary>
 <div class="hint">غير أي لون أو الخط أو الأحجام، والمعاينة اللي تحت بتتغير قدامك على طول. بعد ما تخلص دوس "حفظ التعديلات".</div>
-<iframe id="themeFrame" title="معاينة المنيو" style="position:sticky;top:6px;z-index:4;display:block;width:100%;max-width:380px;height:42vh;min-height:280px;margin:10px auto;border:3px solid #1B1B1B;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)"></iframe>
+<iframe id="themeFrame" title="معاينة المنيو" style="position:sticky;top:6px;z-index:4;display:block;width:100%;max-width:380px;height:56vh;min-height:320px;margin:10px auto;border:3px solid #1B1B1B;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)"></iframe>
 <div id="themeBody"></div>
 </details>
 <div id="list"></div>
@@ -245,7 +245,7 @@ function themePreview(){
   themeTimer=setTimeout(()=>{
     const fr=$('themeFrame');if(!fr||!doc)return;
     const c=doc.cloneNode(true);applyThemeTo(c,theme);
-    c.documentElement.classList.add('pm-intro-seen','pm-hero-go');const sc=c.createElement('script');sc.textContent="window.addEventListener('load',function(){setTimeout(function(){var y=parent.__pvY;if(y==null){var s=document.querySelector('.pm-tabs');y=s?s.offsetTop-4:0}window.scrollTo(0,y);window.addEventListener('scroll',function(){parent.__pvY=window.scrollY},{passive:true})},350)})";c.body.appendChild(sc);
+    c.documentElement.classList.add('pm-intro-seen','pm-hero-go');const sc=c.createElement('script');sc.textContent="window.addEventListener('load',function(){setTimeout(function(){var y=parent.__pvY;if(y==null){var s=document.querySelector('.pm-tabs');y=s?s.offsetTop+40:0}window.scrollTo(0,y);window.addEventListener('scroll',function(){parent.__pvY=window.scrollY},{passive:true})},350)})";c.body.appendChild(sc);
     const b=c.createElement('base');b.href=SITE_BASE;c.head.insertBefore(b,c.head.firstChild);
     fr.srcdoc='<!doctype html>\n'+c.documentElement.outerHTML;
   },350);
