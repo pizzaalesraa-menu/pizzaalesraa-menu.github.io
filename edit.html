@@ -77,6 +77,12 @@ details.card>summary{font-weight:800;font-size:16px;cursor:pointer;min-height:28
 <div id="msg"></div>
 
 <div id="app" class="hidden">
+<details class="card" id="themeCard" open>
+<summary>🎨 الألوان والخطوط والشكل</summary>
+<div class="hint">غير أي لون أو الخط أو الأحجام، والمعاينة اللي تحت بتتغير قدامك على طول. بعد ما تخلص دوس "حفظ التعديلات".</div>
+<iframe id="themeFrame" title="معاينة المنيو" style="position:sticky;top:6px;z-index:4;display:block;width:100%;max-width:380px;height:56vh;min-height:320px;margin:10px auto;border:3px solid #1B1B1B;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)"></iframe>
+<div id="themeBody"></div>
+</details>
 <div id="list"></div>
 <details class="card" id="sliderCard" open>
 <summary>صور السلايدر (الصور المتحركة فوق المنيو)</summary>
@@ -129,7 +135,7 @@ details.card>summary{font-weight:800;font-size:16px;cursor:pointer;min-height:28
 </div>
 
 <script>
-const OWNER='pizzaalesraa-menu',REPO='pizzaalesraa-menu.github.io',PATH='index.html',BR='main';
+const OWNER='pizzaalesraa-menu',REPO='pizzaalesraa-menu.github.io',PATH='index.html',BR='main';const SITE_BASE='https://pizzaalesraa-menu.github.io/';
 const API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+PATH;
 const $=id=>document.getElementById(id);
 let doc=null,sha=null,items=[],meta={},globals=[],orderDirty=false,secDirty=false;
@@ -187,6 +193,121 @@ function setupGlobals(){
   doc.querySelectorAll('.bar a.b').forEach((a,i)=>add('زرار تحت الصفحة رقم '+(i+1)+' (الكلام بس، اللينك زي ما هو)','',a,e=>getBR(e).trim(),setBR,true));
 }
 
+// ===== Theme: colors, fonts, sizes (stored in <style id="pmTheme"> inside the menu page) =====
+const THEME_DEF={pageBg:'#FFF6E8',headerBg:'#252525',barBg:'#FFFFFF',accent:'#C1121F',secBg:'#1B1B1B',secText:'#FFFFFF',secEn:'#FF8A8A',cardBg:'#FFFFFF',nameColor:'#1B1B1B',descColor:'#555555',priceColor:'#8F0D17',priceBg:'#FFF6E8',tabBg:'#FFFFFF',tabText:'#1B1B1B',btnWa:'#0F7B4A',btnWeb:'#1B1B1B',btnRev:'#B45309',font:'default',secFont:'same',nameSize:17,descSize:13,priceSize:16,secSize:24,tabSize:15,nameW:'800',secW:'900',cardRadius:16,secShape:'curve',hideSlider:false,hideHot:false,hideIntro:false};
+const THEME_FONTS=[['default','الخط الحالي (Segoe UI)',''],['Cairo','Cairo - كايرو','Cairo:wght@400..900'],['Tajawal','Tajawal - تجوال','Tajawal:wght@400;500;700;800;900'],['Almarai','Almarai - المراعي','Almarai:wght@400;700;800'],['Changa','Changa - شانجا','Changa:wght@400..800'],['El Messiri','El Messiri - المسيري','El+Messiri:wght@400..700'],['Reem Kufi','Reem Kufi - ريم كوفي','Reem+Kufi:wght@400..700'],['Lemonada','Lemonada - ليمونادا','Lemonada:wght@400..700'],['Noto Kufi Arabic','Noto Kufi - نوتو كوفي','Noto+Kufi+Arabic:wght@400..900'],['Amiri','Amiri - أميري (نسخ كلاسيك)','Amiri:wght@400;700'],['Harmattan','Harmattan - هارماتان','Harmattan:wght@400;500;600;700'],['Mada','Mada - مدى','Mada:wght@400..900'],['IBM Plex Sans Arabic','IBM Plex - بسيط ورسمي','IBM+Plex+Sans+Arabic:wght@400;500;600;700'],['Baloo Bhaijaan 2','Baloo - مدور ومرح','Baloo+Bhaijaan+2:wght@400..800'],['Lalezar','Lalezar - لاليزار (عناوين تقيلة)','Lalezar'],['Rakkas','Rakkas - راكاس (عناوين)','Rakkas'],['Aref Ruqaa','Aref Ruqaa - رقعة','Aref+Ruqaa:wght@400;700']];
+const THEME_PRESETS=[['الأصلي',{}],['داكن',{pageBg:'#141414',headerBg:'#000000',barBg:'#1B1B1B',secBg:'#C1121F',secEn:'#FFD3D3',cardBg:'#242424',nameColor:'#FFFFFF',descColor:'#BBBBBB',priceColor:'#FFB454',priceBg:'#333333',tabBg:'#2A2A2A',tabText:'#FFFFFF'}],['أخضر',{pageBg:'#F3FAF5',accent:'#0F7B4A',secBg:'#0B3D2A',secEn:'#9BE7BE',priceColor:'#0B5A37',priceBg:'#E3F3E9'}],['أزرق',{pageBg:'#F2F6FF',accent:'#1D4ED8',secBg:'#0F1E4A',secEn:'#A9C0FF',priceColor:'#1D3A9A',priceBg:'#E4ECFF'}],['دهبي',{pageBg:'#FFFBEF',accent:'#B8860B',secBg:'#2B1D05',secEn:'#F0C969',priceColor:'#7A5600',priceBg:'#FBEFCB'}]];
+const THEME_COLORS=[
+['الخلفيات',[['pageBg','خلفية المنيو'],['headerBg','شريط اللوجو فوق'],['barBg','الشريط اللي تحت (الأزرار)']]],
+['اللون الأساسي',[['accent','التبويب المختار، علامة NEW و HOT، زرار الاتصال']]],
+['عناوين الأقسام',[['secBg','خلفية العنوان'],['secText','كلام العنوان'],['secEn','الاسم الإنجليزي']]],
+['الأصناف',[['cardBg','خلفية الصنف'],['nameColor','اسم الصنف'],['descColor','الوصف والملاحظات'],['priceColor','رقم السعر'],['priceBg','خلفية السعر']]],
+['التبويبات (الشريط اللي بيتحرك فوق)',[['tabBg','خلفية التبويب'],['tabText','كلام التبويب']]],
+['أزرار الشريط اللي تحت',[['btnWa','واتساب'],['btnWeb','الموقع'],['btnRev','التقييمات']]]];
+const THEME_SIZES=[['nameSize','حجم اسم الصنف',13,26,1],['descSize','حجم الوصف',10,20,1],['priceSize','حجم السعر',12,26,1],['secSize','حجم عنوان القسم',16,38,1],['tabSize','حجم كلام التبويب',11,22,1],['cardRadius','استدارة الكروت',0,30,1]];
+let theme=Object.assign({},THEME_DEF),themeOrig=JSON.stringify(theme);
+const themeDirty=()=>JSON.stringify(theme)!==themeOrig;
+function parseTheme(){theme=Object.assign({},THEME_DEF);const st=doc.getElementById('pmTheme');if(st){const m=/\/\*THEME(\{[\s\S]*?\})\*\//.exec(st.textContent);if(m){try{Object.assign(theme,JSON.parse(m[1]))}catch(e){}}}themeOrig=JSON.stringify(theme)}
+const fontInfo=n=>THEME_FONTS.find(f=>f[0]===n)||THEME_FONTS[0];
+const fontStack=n=>n==='default'?"'Segoe UI',Tahoma,Arial,sans-serif":"'"+n+"','Segoe UI',Tahoma,Arial,sans-serif";
+function fontHref(t){const fams=[];[t.font,t.secFont==='same'?t.font:t.secFont].forEach(n=>{const f=fontInfo(n);if(f[2]&&fams.indexOf(f[2])<0)fams.push(f[2])});return fams.length?'https://fonts.googleapis.com/css2?'+fams.map(x=>'family='+x).join('&')+'&display=swap':''}
+function themeCSS(t){
+  const I='!important',c=[];
+  c.push('body{background:'+t.pageBg+I+'}.pm-page{background:'+t.pageBg+I+'}.pm-tabs{background:'+t.pageBg+I+'}');
+  c.push('.pm-hero{background:'+t.headerBg+I+'}.bar{background:'+t.barBg+I+'}');
+  c.push('.pm-tabs a{background:'+t.tabBg+I+';color:'+t.tabText+I+';font-size:'+t.tabSize+'px'+I+'}.pm-tabs a.on,.pm-tabs a:hover{background:'+t.accent+I+';color:#fff'+I+'}');
+  c.push('.pm-new,.pm-promo,.call,.pm-call{background:'+t.accent+I+'}.pm-hot{background:'+t.accent+I+'}');
+  const shape=t.secShape==='square'?'0':t.secShape==='round'?'18px':'14px 14px 40px 14px';
+  c.push('.pm-h2{background:'+t.secBg+I+';color:'+t.secText+I+';font-size:'+t.secSize+'px'+I+';font-weight:'+t.secW+I+';border-radius:'+shape+I+'}.pm-h2 small{color:'+t.secEn+I+'}');
+  c.push('.pm-it{background:'+t.cardBg+I+';border-radius:'+t.cardRadius+'px'+I+'}.pm-it-text b{color:'+t.nameColor+I+';font-size:'+t.nameSize+'px'+I+';font-weight:'+t.nameW+I+'}.pm-it-text span{color:'+t.descColor+I+';font-size:'+t.descSize+'px'+I+'}.pm-note{color:'+t.descColor+I+'}');
+  c.push('.pm-prices i{color:'+t.priceColor+I+';background:'+t.priceBg+I+';font-size:'+t.priceSize+'px'+I+'}.pm-prices .pm-m::before,.pm-prices .pm-l::before,.pm-prices.pm-tri i::before{color:'+t.descColor+I+'}');
+  c.push('.wa{background:'+t.btnWa+I+'}.web{background:'+t.btnWeb+I+'}.rev{background:'+t.btnRev+I+'}');
+  if(t.font!=='default')c.push('body,.pm-page,.pm-page *,.bar,.bar *{font-family:'+fontStack(t.font)+I+'}');
+  if(t.secFont!=='same')c.push('.pm-h2,.pm-h2 *{font-family:'+fontStack(t.secFont)+I+'}');
+  if(t.hideSlider)c.push('.pm-slider{display:none'+I+'}');
+  if(t.hideHot)c.push('.pm-hot{display:none'+I+'}');
+  if(t.hideIntro)c.push('.pm-splash{display:none'+I+'}');
+  return '/*THEME'+JSON.stringify(t)+'*/\n'+c.join('\n')+'\n';
+}
+function applyThemeTo(d,t){
+  let st=d.getElementById('pmTheme');
+  if(!st){st=d.createElement('style');st.id='pmTheme';d.head.appendChild(st)}
+  st.textContent=themeCSS(t);
+  let lk=d.getElementById('pmFont');const h=fontHref(t);
+  if(h){if(!lk){lk=d.createElement('link');lk.id='pmFont';lk.rel='stylesheet';d.head.appendChild(lk)}lk.setAttribute('href',h)}
+  else if(lk)lk.remove();
+  // keep the theme as the last thing in <head> so it wins
+  d.head.appendChild(st);
+}
+let themeTimer=null;
+function themePreview(){
+  clearTimeout(themeTimer);
+  themeTimer=setTimeout(()=>{
+    const fr=$('themeFrame');if(!fr||!doc)return;
+    const c=doc.cloneNode(true);applyThemeTo(c,theme);
+    c.documentElement.classList.add('pm-intro-seen','pm-hero-go');const sc=c.createElement('script');sc.textContent="window.addEventListener('load',function(){setTimeout(function(){var y=parent.__pvY;if(y==null){var s=document.querySelector('.pm-tabs');y=s?s.offsetTop+40:0}window.scrollTo(0,y);window.addEventListener('scroll',function(){parent.__pvY=window.scrollY},{passive:true})},350)})";c.body.appendChild(sc);
+    const b=c.createElement('base');b.href=SITE_BASE;c.head.insertBefore(b,c.head.firstChild);
+    fr.srcdoc='<!doctype html>\n'+c.documentElement.outerHTML;
+  },350);
+}
+function renderTheme(){
+  const host=$('themeBody');if(!host)return;host.innerHTML='';
+  const mkSec=t=>{const h=document.createElement('div');h.style.cssText='font-weight:800;margin:14px 0 6px;color:#1B1B1B';h.textContent=t;return h};
+  // presets
+  host.appendChild(mkSec('ألوان جاهزة (تجربة سريعة، تقدر تعدل عليها)'));
+  const pr=document.createElement('div');pr.style.cssText='display:flex;gap:6px;flex-wrap:wrap';
+  THEME_PRESETS.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='ghost';b.style.cssText='font-size:14px;padding:8px 14px;min-height:38px';b.textContent=p[0];
+    b.onclick=()=>{const keep={font:theme.font,secFont:theme.secFont,nameSize:theme.nameSize,descSize:theme.descSize,priceSize:theme.priceSize,secSize:theme.secSize,tabSize:theme.tabSize,nameW:theme.nameW,secW:theme.secW,cardRadius:theme.cardRadius,secShape:theme.secShape,hideSlider:theme.hideSlider,hideHot:theme.hideHot,hideIntro:theme.hideIntro};theme=Object.assign({},THEME_DEF,p[1],keep);renderTheme();refreshBar();themePreview()};pr.appendChild(b)});
+  host.appendChild(pr);
+  // colors
+  THEME_COLORS.forEach(g=>{
+    host.appendChild(mkSec(g[0]));
+    g[1].forEach(([k,l])=>{
+      const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:10px;margin:6px 0';
+      const ci=document.createElement('input');ci.type='color';ci.value=theme[k];ci.style.cssText='width:52px;height:40px;padding:2px;border:1px solid #d9cdb8;border-radius:10px;background:#fff;flex:0 0 auto';
+      const tx=document.createElement('input');tx.type='text';tx.dir='ltr';tx.value=theme[k];tx.style.cssText='width:110px;flex:0 0 auto;font-size:14px;padding:8px';tx.setAttribute('aria-label',l+' (كود اللون)');
+      const lb=document.createElement('span');lb.style.cssText='flex:1;min-width:0;font-size:14px';lb.textContent=l;
+      const set=v=>{theme[k]=v.toUpperCase();ci.value=theme[k];tx.value=theme[k];refreshBar();themePreview()};
+      ci.addEventListener('input',()=>set(ci.value));
+      tx.addEventListener('change',()=>{let v=tx.value.trim();if(/^[0-9a-f]{6}$/i.test(v))v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v))set(v);else tx.value=theme[k]});
+      row.appendChild(ci);row.appendChild(tx);row.appendChild(lb);host.appendChild(row);
+    });
+  });
+  // fonts
+  host.appendChild(mkSec('الخط'));
+  const fsel=(label,key,withSame)=>{
+    const w=document.createElement('div');const l=document.createElement('label');l.textContent=label;w.appendChild(l);
+    const s=document.createElement('select');
+    if(withSame){const o=document.createElement('option');o.value='same';o.textContent='نفس خط المنيو';s.appendChild(o)}
+    THEME_FONTS.forEach(f=>{const o=document.createElement('option');o.value=f[0];o.textContent=f[1];s.appendChild(o)});
+    s.value=theme[key];s.addEventListener('change',()=>{theme[key]=s.value;refreshBar();themePreview()});w.appendChild(s);host.appendChild(w)};
+  fsel('خط المنيو كله','font',false);
+  fsel('خط عناوين الأقسام','secFont',true);
+  const wsel=(label,key)=>{const w=document.createElement('div');const l=document.createElement('label');l.textContent=label;w.appendChild(l);const s=document.createElement('select');[['500','عادي'],['700','عريض'],['800','عريض أكتر'],['900','عريض جدا']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.appendChild(o)});s.value=theme[key];s.addEventListener('change',()=>{theme[key]=s.value;refreshBar();themePreview()});w.appendChild(s);host.appendChild(w)};
+  wsel('سمك خط اسم الصنف','nameW');wsel('سمك خط عنوان القسم','secW');
+  host.appendChild(document.createElement('div')).className='hint',host.lastChild.textContent='الخطوط بتتحمل من الإنترنت أول مرة، فممكن تتأخر ثانية على الموبايل.';
+  // sizes
+  host.appendChild(mkSec('الأحجام والشكل'));
+  THEME_SIZES.forEach(([k,l,mn,mx,st])=>{
+    const w=document.createElement('div');w.style.cssText='margin:8px 0';
+    const lb=document.createElement('label');lb.style.margin='0 0 2px';const val=document.createElement('b');val.textContent=theme[k];lb.textContent=l+': ';lb.appendChild(val);
+    const r=document.createElement('input');r.type='range';r.min=mn;r.max=mx;r.step=st;r.value=theme[k];r.style.cssText='width:100%';
+    r.addEventListener('input',()=>{theme[k]=Number(r.value);val.textContent=r.value;refreshBar();themePreview()});
+    w.appendChild(lb);w.appendChild(r);host.appendChild(w)});
+  const sh=document.createElement('div');const sl=document.createElement('label');sl.textContent='شكل عنوان القسم';sh.appendChild(sl);
+  const ss=document.createElement('select');[['curve','منحني (الحالي)'],['round','مدور'],['square','مربع']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;ss.appendChild(o)});ss.value=theme.secShape;
+  ss.addEventListener('change',()=>{theme.secShape=ss.value;refreshBar();themePreview()});sh.appendChild(ss);host.appendChild(sh);
+  // show / hide
+  host.appendChild(mkSec('إظهار وإخفاء'));
+  [['hideSlider','إخفاء صور السلايدر فوق المنيو'],['hideHot','إخفاء علامة 🔥 HOT'],['hideIntro','إخفاء شاشة الافتتاحية']].forEach(([k,l])=>{
+    const lab=document.createElement('label');lab.style.cssText='display:flex;align-items:center;gap:8px;font-size:15px;color:#1B1B1B;margin:8px 0';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!theme[k];cb.addEventListener('change',()=>{theme[k]=cb.checked;refreshBar();themePreview()});
+    lab.appendChild(cb);lab.appendChild(document.createTextNode(l));host.appendChild(lab)});
+  const rs=document.createElement('button');rs.type='button';rs.className='ghost';rs.style.marginTop='14px';rs.textContent='رجّع كل المظهر زي الأصلي';
+  rs.onclick=()=>{if(confirm('ترجع الألوان والخطوط والأحجام كلها للأصلي؟')){theme=Object.assign({},THEME_DEF);renderTheme();refreshBar();themePreview()}};
+  host.appendChild(rs);
+}
+
 async function load(){
   msg('');
   const r=await fetch(API+'?ref='+BR+'&t='+Date.now(),{headers:hdr(),cache:'no-store'});
@@ -209,7 +330,7 @@ async function load(){
     });
   });
   items.forEach(i=>i.orig=sig(i));
-  setupGlobals();parseSlides();
+  setupGlobals();parseSlides();parseTheme();renderTheme();window.__pvY=null;themePreview();
   render();
   await loadBranches();renderBranches();
   $('login').classList.add('hidden');$('app').classList.remove('hidden');$('bar').classList.remove('hidden');
@@ -218,7 +339,7 @@ const sig=i=>JSON.stringify([i.name,i.desc,i.m,i.l,i.s,i.isNew,i.sid]);
 const itemChanged=i=>i.removed||i.added||sig(i)!==i.orig;
 const secChanged=id=>meta[id]&&(meta[id].t!==meta[id].ot||meta[id].e!==meta[id].oe);
 const globalChanged=g=>g.val!==g.orig;
-function dirtyCount(){return items.filter(itemChanged).length+Object.keys(meta).filter(secChanged).length+globals.filter(globalChanged).length+(orderDirty?1:0)+(secDirty?1:0)+sliderDirtyCount()+(branchesDirty()?1:0)}
+function dirtyCount(){return items.filter(itemChanged).length+Object.keys(meta).filter(secChanged).length+globals.filter(globalChanged).length+(orderDirty?1:0)+(secDirty?1:0)+sliderDirtyCount()+(branchesDirty()?1:0)+(themeDirty()?1:0)}
 function refreshBar(){const n=dirtyCount();$('save').textContent=n?'حفظ التعديلات ('+n+')':'حفظ التعديلات'}
 window.addEventListener('beforeunload',e=>{if(doc&&dirtyCount()){e.preventDefault();e.returnValue=''}});
 
@@ -561,6 +682,7 @@ function build(){
     const nav=doc.querySelector('nav.pm-tabs');
     secs().forEach(sec=>{const tab=nav.querySelector('a[href="#'+sec.id+'"]');if(tab)nav.appendChild(tab)});
   }
+  if(themeDirty())applyThemeTo(doc,theme);
   applySlides();
   // general texts
   globals.forEach(g=>{if(globalChanged(g))g.set(g.el,g.val)});
