@@ -309,6 +309,6 @@ tabs.forEach(function(a){a.addEventListener("click",function(){setOn((a.getAttri
 
 
 <script>(function(){var s=document.getElementById("pmSlider");if(!s)return;var R={};function ratio(img){var w=img.naturalWidth,h=img.naturalHeight;return w&&h?w/h:null}
-function u(){var on=s.querySelector(".pm-slide.on");if(!on)return;var img=on.querySelector("img");var r=img&&ratio(img);if(r){s.style.aspectRatio=r}}
+function u(){var on=s.querySelector(".pm-slide.on");if(!on)return;var img=on.querySelector("img");var r=img&&ratio(img);if(r){s.style.aspectRatio=Math.min(2.4,Math.max(.6,r))}}
 s.querySelectorAll(".pm-slide img").forEach(function(im){im.loading="eager";if(!im.complete)im.addEventListener("load",u)});
-u();new MutationObserver(u).observe(s,{subtree:true,attributes:true,attributeFilter:["class"]})})();</script></body></html>
+window.addEventListener("load",u);u();new MutationObserver(u).observe(s,{subtree:true,attributes:true,attributeFilter:["class"]})})();</script></body></html>
