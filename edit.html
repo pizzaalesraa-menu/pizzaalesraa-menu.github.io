@@ -84,6 +84,11 @@ details.card>summary{font-weight:800;font-size:16px;cursor:pointer;min-height:28
 <div id="slides" style="margin-top:10px"></div>
 <div style="margin-top:6px"><button class="red" id="addslide" type="button">إضافة صور من الموبايل</button></div>
 <input type="file" id="slideFile" accept="image/*" class="hidden">
+<div style="margin-top:12px;padding:10px;border:1px solid #e6d9cf;border-radius:12px"><b>شكل السلايدر</b>
+<label style="display:block;margin-top:8px"><input type="radio" name="fitm" id="fitDyn" checked> ديناميك: الإطار بيتغير مع شكل كل صورة (بيبقى بدون فراغ)</label>
+<label style="display:block;margin-top:6px"><input type="radio" name="fitm" id="fitFix"> عادي: إطار ثابت عريض، المنيو تحته مبيتحركش، والصورة الطويلة بتظهر كاملة جواه</label>
+<div class="hint">بعد ما تختار دوس "حفظ التعديلات".</div></div>
+
 </details>
 
 <details class="card" id="branchesCard">
@@ -313,7 +318,8 @@ function rowFor(it){
 }
 
 // ===== Slider photos management =====
-let slides=[],slideOrderDirty=false,fileTarget=-1;
+document.addEventListener('change',ev=>{if(ev.target&&ev.target.id==='fitDyn'&&ev.target.checked)setFit('dynamic');if(ev.target&&ev.target.id==='fitFix'&&ev.target.checked)setFit('fixed')});
+let slides=[],slideOrderDirty=false,fileTarget=-1,fitMode='dynamic',fitOrig='dynamic';
 const MAXSLIDES=8;
 function parseSlides(){
   slides=Array.from(doc.querySelectorAll('.pm-slides .pm-slide')).map(el=>{
@@ -323,11 +329,14 @@ function parseSlides(){
     const pos=el.getAttribute('data-cap-pos')||'bot';
     return {el,src:img?img.getAttribute('src'):'',alt:img?(img.getAttribute('alt')||''):'',cap,capOrig:cap,pos,posOrig:pos,file:null,preview:null,added:false,removed:false};
   });
-  slideOrderDirty=false;fileTarget=-1;renderSlides();
+  const sl0=doc.getElementById('pmSlider');fitMode=fitOrig=(sl0&&sl0.getAttribute('data-fit')==='fixed')?'fixed':'dynamic';
+  slideOrderDirty=false;fileTarget=-1;renderSlides();renderFit();
 }
+function renderFit(){const a=$('fitDyn'),b=$('fitFix');if(!a)return;a.checked=fitMode==='dynamic';b.checked=fitMode==='fixed'}
+function setFit(v){fitMode=v;renderFit();refreshBar()}
 const capChanged=s=>String(s.cap||'').trim()!==String(s.capOrig||'').trim();
 const posChanged=s=>(s.pos||'bot')!==(s.posOrig||'bot');
-function sliderDirtyCount(){return slides.filter(s=>s.removed||s.added||s.file||capChanged(s)||posChanged(s)).length+(slideOrderDirty?1:0)}
+function sliderDirtyCount(){return slides.filter(s=>s.removed||s.added||s.file||capChanged(s)||posChanged(s)).length+(slideOrderDirty?1:0)+(fitMode!==fitOrig?1:0)}
 function renderSlides(){
   const box=$('slides');if(!box)return;box.innerHTML='';
   const act=slides.filter(s=>!s.removed);
@@ -441,6 +450,7 @@ $('slideFile').addEventListener('change',async e=>{
   msg('الصورة جاهزة. دوس "حفظ التعديلات" تحت عشان تتنزل على المنيو.');
 });
 function applySlides(){
+  const sl1=doc.getElementById('pmSlider');if(sl1){if(fitMode==='fixed')sl1.setAttribute('data-fit','fixed');else sl1.removeAttribute('data-fit')}
   if(!sliderDirtyCount())return;
   const cont=doc.querySelector('.pm-slides');if(!cont)return;
   cont.innerHTML='';
