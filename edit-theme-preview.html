@@ -4,7 +4,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>تعديل المنيو (تجريبي - المظهر)</title>
+<title>تعديل المنيو (تجريبي)</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#FFF6E8;color:#1B1B1B;font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding-bottom:90px}
@@ -60,13 +60,16 @@ details.card>summary{font-weight:800;font-size:16px;cursor:pointer;min-height:28
 .cappos-l{font-size:13px;font-weight:700;color:#5a4632;flex:0 0 auto}
 .cappos-s{flex:1;font:inherit;font-size:14px;padding:8px 10px;border:1px solid #d9cdb8;border-radius:10px;background:#fff;color:#1B1B1B}
 .cappos-s.changed{border-color:#0F7B4A;background:#f1fbf5}
+#themeCard,#themePrev,#themeFrame{overflow-anchor:none}
+#themeBody{max-height:42vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 4px 8px;scroll-behavior:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>تعديل منيو بيتزا الإسراء</h1><div class="msg err" style="margin:0 0 10px">نسخة تجريبية: كل حاجة بتتحفظ هنا بتتحفظ على المعاينة بس (preview-theme.html) ومبتلمسش المنيو الأساسي.</div>
+<h1>تعديل منيو بيتزا الإسراء</h1>
 <p class="sub">الصفحة دي ليك أنت بس. دوس على أي قسم تفتح أصنافه، عدل أي كلمة، ورتب بالأسهم ▲ ▼، وبعدين "حفظ التعديلات".</p>
 
+<div class="hint" style="background:#FFF4D6;border:1px solid #E9CE86;border-radius:12px;padding:10px 12px;margin:0 0 12px">نسخة تجريبية للمعاينة بس: أي حفظ هنا بيروح لصفحة منفصلة (preview-theme.html)، والمنيو الأساسي مش بيتأثر.</div>
 <div id="login" class="card hidden">
 <label for="key">العبارة السرية</label>
 <input id="key" type="password" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتب العبارة السرية">
@@ -80,7 +83,8 @@ details.card>summary{font-weight:800;font-size:16px;cursor:pointer;min-height:28
 <details class="card" id="themeCard" open>
 <summary>🎨 الألوان والخطوط والشكل</summary>
 <div class="hint">غير أي لون أو الخط أو الأحجام، والمعاينة اللي تحت بتتغير قدامك على طول. بعد ما تخلص دوس "حفظ التعديلات".</div>
-<iframe id="themeFrame" title="معاينة المنيو" style="position:sticky;top:6px;z-index:4;display:block;width:100%;max-width:380px;height:56vh;min-height:320px;margin:10px auto;border:3px solid #1B1B1B;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25)"></iframe>
+<div id="themePrev"><iframe id="themeFrame" title="معاينة المنيو" style="display:block;width:100%;max-width:380px;height:30vh;min-height:190px;max-height:280px;margin:8px auto;border:3px solid #1B1B1B;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)"></iframe></div>
+<div class="hint" id="themeHint" style="margin:6px 0 2px">المعاينة ثابتة فوق. القائمة اللي تحت بتتحرك لوحدها، والصفحة نفسها ثابتة.</div>
 <div id="themeBody"></div>
 </details>
 <div id="list"></div>
@@ -244,14 +248,19 @@ function themePreview(){
   clearTimeout(themeTimer);
   themeTimer=setTimeout(()=>{
     const fr=$('themeFrame');if(!fr||!doc)return;
+    if(fr.__ready&&fr.__doc===doc){
+      try{applyThemeTo(fr.contentDocument,theme);return}catch(e){fr.__ready=false}
+    }
     const c=doc.cloneNode(true);applyThemeTo(c,theme);
     c.documentElement.classList.add('pm-intro-seen','pm-hero-go');const sc=c.createElement('script');sc.textContent="window.addEventListener('load',function(){setTimeout(function(){var y=parent.__pvY;if(y==null){var s=document.querySelector('.pm-tabs');y=s?s.offsetTop+40:0}window.scrollTo(0,y);window.addEventListener('scroll',function(){parent.__pvY=window.scrollY},{passive:true})},350)})";c.body.appendChild(sc);
     const b=c.createElement('base');b.href=SITE_BASE;c.head.insertBefore(b,c.head.firstChild);
+    fr.__ready=false;fr.__doc=doc;fr.onload=function(){fr.__ready=true};
     fr.srcdoc='<!doctype html>\n'+c.documentElement.outerHTML;
-  },350);
+  },200);
 }
+
 function renderTheme(){
-  const host=$('themeBody');if(!host)return;host.innerHTML='';
+  const host=$('themeBody');if(!host)return;const __sy=host.scrollTop;host.innerHTML='';
   const mkSec=t=>{const h=document.createElement('div');h.style.cssText='font-weight:800;margin:14px 0 6px;color:#1B1B1B';h.textContent=t;return h};
   // presets
   host.appendChild(mkSec('ألوان جاهزة (تجربة سريعة، تقدر تعدل عليها)'));
@@ -305,7 +314,7 @@ function renderTheme(){
     lab.appendChild(cb);lab.appendChild(document.createTextNode(l));host.appendChild(lab)});
   const rs=document.createElement('button');rs.type='button';rs.className='ghost';rs.style.marginTop='14px';rs.textContent='رجّع كل المظهر زي الأصلي';
   rs.onclick=()=>{if(confirm('ترجع الألوان والخطوط والأحجام كلها للأصلي؟')){theme=Object.assign({},THEME_DEF);renderTheme();refreshBar();themePreview()}};
-  host.appendChild(rs);
+  host.appendChild(rs);host.scrollTop=__sy;
 }
 
 async function load(){
