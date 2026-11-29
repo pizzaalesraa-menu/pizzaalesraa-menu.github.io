@@ -340,8 +340,13 @@ tabs.forEach(function(a){a.addEventListener("click",function(){setOn((a.getAttri
     var sp=it.querySelector('.pm-it-text span');
     var blob=nm+' '+(sp?sp.textContent:'');
     var hit=false;
+    var dh=it.getAttribute('data-hot');
+    if(dh==='1'){hit=true}
+    else if(dh==='0'){hit=false}
+    else{
     for(var k=0;k<KW.length;k++){if(blob.indexOf(KW[k])>-1){hit=true;break}}
     if(HOTCOLD.test(nm)) hit=false;
+    }
     var badge=b.querySelector('.pm-hot');
     if(hit&&SKIP.indexOf(nm)<0&&!badge){
       var em=document.createElement('em');
