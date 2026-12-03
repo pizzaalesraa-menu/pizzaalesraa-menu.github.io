@@ -449,4 +449,48 @@ b.addEventListener("click",function(){s.classList.add("on")});s.addEventListener
 
 <noscript><style>.pm-ph{display:none}</style></noscript><script>(function(){var sl=document.getElementById("pmSlider");if(!sl)return;var im=[].slice.call(sl.querySelectorAll(".pm-slide img"));if(!im.length){sl.classList.add("pm-imgs-on");return}var done=false;function fin(){if(done)return;done=true;sl.classList.add("pm-imgs-on");setTimeout(function(){var ph=sl.querySelector(".pm-ph");if(ph&&ph.parentNode)ph.parentNode.removeChild(ph)},700)}setTimeout(fin,12000);Promise.all(im.map(function(i){function rd(res){if(i.decode){i.decode().then(function(){res()},function(){res()})}else{res()}}return new Promise(function(res){if(i.complete&&i.naturalWidth){rd(res)}else{i.addEventListener("load",function(){rd(res)});i.addEventListener("error",function(){res()})}})})).then(fin)})();</script>
 
+<script>
+/* Button tap counter (preview) - counts taps via GoatCounter events, no visual change */
+(function(){
+  if(window.__pmClk)return; window.__pmClk=1;
+  var q=[];
+  var timer=setInterval(function(){
+    if(window.goatcounter&&window.goatcounter.count){
+      clearInterval(timer);
+      while(q.length){try{window.goatcounter.count(q.shift());}catch(e){}}
+    }
+  },400);
+  setTimeout(function(){clearInterval(timer);},20000);
+  function hit(name){
+    var p={path:name,event:true,title:name};
+    if(window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count(p);}catch(e){}}
+    else q.push(p);
+  }
+  var rules=[
+    ['a.b.wa','click-whatsapp'],
+    ['a.b.web','click-website'],
+    ['a.b.call','click-hotline'],
+    ['a.b.rev','click-reviews'],
+    ['#pmBranchesBtn','click-location'],
+    ['a.pm-br','click-branch-map'],
+    ['.pm-hrs-btn','click-hours'],
+    ['a[aria-label="Facebook"]','click-facebook'],
+    ['a[aria-label="Instagram"]','click-instagram'],
+    ['a[aria-label="TikTok"]','click-tiktok'],
+    ['.pm-credit-btns a.call','click-credit-call'],
+    ['.pm-credit-btns a.wa','click-credit-whatsapp']
+  ];
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
+    if(!t)return;
+    for(var i=0;i<rules.length;i++){
+      if(t.matches(rules[i][0])){hit(rules[i][1]);break;}
+    }
+  },true);
+  var counted=false;
+  document.addEventListener('input',function(e){
+    if(!counted&&e.target&&e.target.id==='pmQ'){counted=true;hit('search-used');}
+  },true);
+})();
+</script>
 </body></html>
