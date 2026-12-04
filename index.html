@@ -487,9 +487,19 @@ b.addEventListener("click",function(){s.classList.add("on")});s.addEventListener
       if(t.matches(rules[i][0])){hit(rules[i][1]);break;}
     }
   },true);
-  var counted=false;
+  var seen={},qT=null;
   document.addEventListener('input',function(e){
-    if(!counted&&e.target&&e.target.id==='pmQ'){counted=true;hit('search-used');}
+    if(!e.target||e.target.id!=='pmQ')return;
+    clearTimeout(qT);
+    qT=setTimeout(function(){
+      var v=(e.target.value||'').replace(/\s+/g,' ').trim().slice(0,40);
+      if(v.length<2)return;
+      var k=v.toLowerCase();
+      if(seen[k])return; seen[k]=1;
+      var ne=document.getElementById('pmQe');
+      var nf=!!(ne&&ne.style.display==='block');
+      hit((nf?'search-none:':'search-used:')+v);
+    },1200);
   },true);
 })();
 </script>
