@@ -488,8 +488,10 @@ body{
 .pm-hero-beside img{display:block!important;width:32px!important;opacity:1!important;filter:drop-shadow(0 1px 2px rgba(60,0,0,.35))!important}
 
 /* slider */
-.pm-slider{margin:4px 12px 14px!important;outline:3px solid rgba(251,243,226,.92);outline-offset:-1px;
-  box-shadow:0 12px 30px rgba(60,8,8,.42)!important}
+/* slider: full-bleed photo, no frame, no side inset */
+.pm-slider{margin:4px 0 14px!important;border-radius:0!important;outline:0!important;box-shadow:none!important}
+.pm-slider .pm-ph{border-radius:0!important}
+.pm-slider .pm-dots{bottom:12px!important}
 .pm-slider .pm-cap{color:#FFF7E9}
 
 /* sticky tabs */
