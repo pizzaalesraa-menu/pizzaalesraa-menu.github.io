@@ -98,6 +98,25 @@ details.card>summary{font-weight:800;font-size:16px;cursor:pointer;min-height:28
 
 </details>
 
+<details class="card" id="videoCard">
+<summary>فيديو فوق المنيو (مكان صور السلايدر)</summary>
+<div class="hint">ده الفيديو اللي بيظهر فوق المنيو بزرار تشغيل، وبيشتغل بالصوت لما العميل يدوس عليه. من هنا تقدر تختار: فيديو ولا الصور الأربعة القديمة، تغيّر الفيديو بواحد جديد من موبايلك، وتختار اللقطة اللي تظهر قبل التشغيل. بعد ما تخلص دوس "حفظ التعديلات" تحت.</div>
+<div id="vidMode" style="margin-top:10px"></div>
+<div id="vidCur" style="margin-top:10px"></div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+<button class="red" id="vidPick" type="button">تغيير الفيديو</button>
+<button class="ghost" id="posterPick" type="button">تختار صورة البداية</button>
+</div>
+<input type="file" id="vidFile" accept="video/*" class="hidden">
+<div id="posterBox" style="display:none;margin-top:12px">
+<video id="posterVid" playsinline muted preload="auto" style="width:100%;max-width:300px;border-radius:12px;display:block;background:#1B1B1B"></video>
+<label style="display:block;margin-top:8px;font-size:14px">حرّك الشريط لحد اللقطة اللي تعجبك</label>
+<input type="range" id="posterRange" min="0" max="10" value="2" step="0.1" style="width:100%">
+<div style="display:flex;gap:8px;margin-top:8px"><button class="red" id="posterSave" type="button">خلّيها صورة البداية</button><button class="ghost" id="posterCancel" type="button">إلغاء</button></div>
+</div>
+<div id="vidMsg" class="hint"></div>
+</details>
+
 <details class="card" id="branchesCard">
 <summary>الفروع (زرار اللوكيشن)</summary>
 <div class="hint">دي الفروع اللي بتظهر لما العميل يدوس زرار Location تحت. تقدر تضيف فرع جديد، تعدل الاسم أو العنوان أو لينك الخريطة، تمسح أو ترتب بالأسهم. لينك الخريطة بتجيبه من جوجل مابس: افتح مكان الفرع &larr; مشاركة &larr; نسخ اللينك.</div>
@@ -332,7 +351,7 @@ async function load(){
     });
   });
   items.forEach(i=>i.orig=sig(i));
-  setupGlobals();parseSlides();parseTheme();renderTheme();window.__pvY=null;themePreview();
+  setupGlobals();parseSlides();parseHero();parseTheme();renderTheme();window.__pvY=null;themePreview();
   render();
   await loadBranches();renderBranches();
   $('login').classList.add('hidden');$('app').classList.remove('hidden');$('bar').classList.remove('hidden');
@@ -341,7 +360,7 @@ const sig=i=>JSON.stringify([i.name,i.desc,i.m,i.l,i.s,i.isNew,i.sid,i.hot||'aut
 const itemChanged=i=>i.removed||i.added||sig(i)!==i.orig;
 const secChanged=id=>meta[id]&&(meta[id].t!==meta[id].ot||meta[id].e!==meta[id].oe);
 const globalChanged=g=>g.val!==g.orig;
-function dirtyCount(){return items.filter(itemChanged).length+Object.keys(meta).filter(secChanged).length+globals.filter(globalChanged).length+(orderDirty?1:0)+(secDirty?1:0)+sliderDirtyCount()+(branchesDirty()?1:0)+(themeDirty()?1:0)}
+function dirtyCount(){return items.filter(itemChanged).length+Object.keys(meta).filter(secChanged).length+globals.filter(globalChanged).length+(orderDirty?1:0)+(secDirty?1:0)+sliderDirtyCount()+(branchesDirty()?1:0)+(themeDirty()?1:0)+heroDirty()}
 function refreshBar(){const n=dirtyCount();$('save').textContent=n?'حفظ التعديلات ('+n+')':'حفظ التعديلات'}
 window.addEventListener('beforeunload',e=>{if(doc&&dirtyCount()){e.preventDefault();e.returnValue=''}});
 
@@ -696,6 +715,7 @@ function build(){
   applySlides();
   // general texts
   globals.forEach(g=>{if(globalChanged(g))g.set(g.el,g.val)});
+  applyHero();
   return {html:'<!doctype html>\n'+doc.documentElement.outerHTML+'\n'};
 }
 
@@ -711,6 +731,12 @@ $('save').addEventListener('click',async()=>{
     btn.textContent='بترفع الصور...';
     const up=await uploadSlides();
     if(up.error){msg(up.error,'err');btn.disabled=false;refreshBar();return}
+    btn.textContent='بيتحفظ...';
+  }
+  if(heroDirty()){
+    btn.textContent='بيرفع الفيديو...';
+    const up2=await uploadHero();
+    if(up2.error){msg(up2.error,'err');btn.disabled=false;refreshBar();return}
     btn.textContent='بيتحفظ...';
   }
   if(branchesDirty()){
@@ -744,6 +770,107 @@ $('save').addEventListener('click',async()=>{
 });
 $('reset').addEventListener('click',()=>{if(dirtyCount()&&confirm('تلغي كل التعديلات اللي لسه ما اتحفظتش؟')){load();loadBranches().then(renderBranches)}});
 $('addbranch').addEventListener('click',()=>{branches.push({name:'فرع جديد \u{1F4CD}',addr:'',map:''});renderBranches();refreshBar()});
+
+/* ---- hero video (فيديو فوق المنيو) ---- */
+let hero={mode:'video',modeOrig:'video',file:null,posterFile:null,src:'',poster:'',ok:false};
+function heroDiv(){return doc?doc.getElementById('pmVid'):null}
+function parseHero(){
+  hero={mode:'video',modeOrig:'video',file:null,posterFile:null,src:'',poster:'',ok:false};
+  const v=heroDiv();if(!v)return;
+  hero.ok=true;
+  hero.mode=hero.modeOrig=(v.getAttribute('data-mode')||'video');
+  const vid=v.querySelector('video');
+  if(vid){hero.src=vid.getAttribute('src')||'';hero.poster=vid.getAttribute('poster')||''}
+  renderHero();
+}
+function heroDirty(){return hero.ok&&(hero.mode!==hero.modeOrig||!!hero.file||!!hero.posterFile)}
+function applyHero(){
+  if(!hero.ok||!heroDirty())return;
+  const v=heroDiv();if(!v)return;
+  v.setAttribute('data-mode',hero.mode);
+  const vid=v.querySelector('video');if(!vid)return;
+  if(hero.file)vid.setAttribute('src',hero.file.name);
+  if(hero.posterFile)vid.setAttribute('poster',hero.posterFile.name);
+}
+async function uploadHero(){
+  const list=[hero.file,hero.posterFile].filter(Boolean);
+  for(const f of list){
+    const b64=String(f.data).split(',')[1];
+    let r;
+    try{
+      r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+f.name,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hdr()),
+        body:JSON.stringify({message:'Hero video from editor',content:b64,branch:BR})});
+    }catch(e){return{error:'مفيش نت أو حصل خطأ أثناء رفع الفيديو. جرب تاني.'}}
+    if(!r.ok)return{error:'رفع الفيديو فشل ('+r.status+'). لو الفيديو كبير قوي جرّب واحد أصغر.'}
+  }
+  return{ok:true};
+}
+function heroMsg(t,err){const m=$('vidMsg');if(m){m.textContent=t||'';m.style.color=err?'#b3261e':''}}
+function renderHero(){
+  const box=$('vidMode');if(!box)return;box.innerHTML='';
+  const cur=$('vidCur');cur.innerHTML='';
+  if(!hero.ok){heroMsg('مش لاقي بلوك الفيديو في الصفحة. كلم إنستنكت يظبطه.',1);return}
+  const mk=(val,label)=>{
+    const lab=document.createElement('label');lab.style.cssText='display:flex;align-items:center;gap:8px;font-size:15px;margin:8px 0';
+    const rb=document.createElement('input');rb.type='radio';rb.name='vidmode';rb.checked=hero.mode===val;
+    rb.addEventListener('change',()=>{hero.mode=val;renderHero();refreshBar()});
+    lab.appendChild(rb);lab.appendChild(document.createTextNode(label));box.appendChild(lab);
+  };
+  mk('video','فيديو (زي دلوقتي)');
+  mk('photos','الصور الأربعة بس (من غير فيديو)');
+  const wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:10px;align-items:center';
+  if(hero.poster){const im=document.createElement('img');im.alt='';im.style.cssText='width:60px;height:90px;object-fit:cover;border-radius:10px;border:1px solid #e6d9cf';im.src=hero.posterFile?hero.posterFile.data:(hero.poster+'?v=3');wrap.appendChild(im)}
+  const tx=document.createElement('div');tx.style.cssText='font-size:14px;line-height:1.6';
+  tx.textContent=hero.file?('فيديو جديد: '+hero.file.name+' — هيترفع مع الحفظ'):('الفيديو الحالي: '+(hero.src||'—'));
+  if(hero.posterFile){const sp=document.createElement('div');sp.style.cssText='color:#1a7f37;font-size:13px';sp.textContent='صورة البداية الجديدة جاهزة';tx.appendChild(sp)}
+  wrap.appendChild(tx);cur.appendChild(wrap);
+  if(hero.mode==='photos'){const n=document.createElement('div');n.className='hint';n.textContent='كده المنيو هيفتح على الصور الأربعة القديمة، والفيديو مش هيظهر.';cur.appendChild(n)}
+}
+$('vidPick').addEventListener('click',()=>{if(!hero.ok)return;$('vidFile').click()});
+$('vidFile').addEventListener('change',()=>{
+  const f=$('vidFile').files[0];$('vidFile').value='';
+  if(!f)return;
+  if(f.size>12*1024*1024){heroMsg('الفيديو كبير ('+Math.round(f.size/1048576)+' ميجا). الأفضل لحد ٦ ميجا عشان المنيو يفضل سريع.',1);return}
+  const fr=new FileReader();
+  fr.onload=()=>{
+    const mm=String(f.name).match(/\.(mp4|mov|webm|m4v)$/i);
+    const ext=mm?mm[1].toLowerCase():'mp4';
+    hero.file={name:'hero-'+Date.now().toString(36)+'.'+ext,data:fr.result};
+    heroMsg('الفيديو اتقرأ. دوس "تختار صورة البداية" تختار اللقطة، وبعدين احفظ.',0);
+    renderHero();refreshBar();
+  };
+  fr.onerror=()=>heroMsg('مش قادر أقرأ الملف ده. جرب تاني.',1);
+  fr.readAsDataURL(f);
+});
+$('posterPick').addEventListener('click',async()=>{
+  if(!hero.ok)return;
+  const src=hero.file?hero.file.data:(hero.src?(hero.src+'?v='+Date.now()):'');
+  if(!src){heroMsg('مفيش فيديو أختار منه.',1);return}
+  const pv=$('posterVid');pv.src=src;$('posterBox').style.display='block';
+  heroMsg('بيحمل الفيديو...',0);
+  try{
+    await new Promise((res,rej)=>{pv.onloadedmetadata=res;pv.onerror=rej;try{pv.load()}catch(e){}});
+    const dur=isFinite(pv.duration)&&pv.duration>0?pv.duration:10;
+    const r=$('posterRange');r.max=String(Math.max(0.1,dur-0.1));r.value=String(Math.min(dur-0.1,dur*0.2));
+    try{pv.currentTime=Number(r.value)}catch(e){}
+    heroMsg('الفيديو '+(Math.round(dur*10)/10)+' ثانية. حرّك الشريط واختار اللقطة.',0);
+  }catch(e){heroMsg('مش قادر أشغل الفيديو ده في المتصفح. جرّب فيديو mp4.',1)}
+});
+$('posterRange').addEventListener('input',()=>{const pv=$('posterVid');try{pv.currentTime=Number($('posterRange').value)}catch(e){}});
+$('posterCancel').addEventListener('click',()=>{$('posterBox').style.display='none';heroMsg('',0)});
+$('posterSave').addEventListener('click',()=>{
+  const pv=$('posterVid');
+  if(!pv.videoWidth){heroMsg('استنى الفيديو يحمل شوية وجرب تاني.',1);return}
+  const sc=Math.min(1,480/pv.videoWidth);
+  const cv=document.createElement('canvas');cv.width=Math.round(pv.videoWidth*sc);cv.height=Math.round(pv.videoHeight*sc);
+  const cx=cv.getContext('2d');cx.drawImage(pv,0,0,cv.width,cv.height);
+  let data;
+  try{data=cv.toDataURL('image/jpeg',0.82)}catch(e){heroMsg('مش قادر أاخد صورة من الفيديو ده.',1);return}
+  hero.posterFile={name:'poster-'+Date.now().toString(36)+'.jpg',data};
+  $('posterBox').style.display='none';
+  heroMsg('صورة البداية اتظبطت. احفظ عشان تظهر على المنيو.',0);
+  renderHero();refreshBar();
+});
 
 function showLogin(){$('login').classList.remove('hidden');$('app').classList.add('hidden');$('bar').classList.add('hidden')}
 const LOCK={"i":600000,"s":"1jm9KYYs2duEWvsV+uHT4A==","n":"bdlgoaViKwi8AW4683V2rQ==","c":"IfGEj+mPnQXnDcZJKAmxUWof14peeQSHLE1y4T5lxxH8MfQTXlXOAcuVV2kD7fNWO0sEtbMI3qcv3tFF0V5HSy6NgZeMaLRMUs+Rayrv6D2EONMkh7w78yRxlZ4d","m":"ebcFBLUNMi1hrWNrODk7kOPJ5exJcq3W76uvXCW/YEE="};
