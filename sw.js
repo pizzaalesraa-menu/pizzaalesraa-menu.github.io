@@ -15,9 +15,9 @@ self.addEventListener('activate', function (e) {
 });
 
 function skip(url) {
-  /* never touch the editor, the stats dashboard or the lite copy */
+  /* never touch the editor, the stats dashboard, the lite copy or the hero video */
   var p = url.pathname;
-  return /edit|admin|dashboard|stats/i.test(p) || p.indexOf('/lite/') === 0;
+  return /edit|admin|dashboard|stats/i.test(p) || p.indexOf('/lite/') === 0 || /\.mp4$/i.test(p);
 }
 
 self.addEventListener('fetch', function (e) {
