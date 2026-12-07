@@ -46,7 +46,7 @@ self.addEventListener('fetch', function (e) {
         if (req.mode === 'navigate') {
           try {
             var txt = await hit.clone().text();
-            if (txt.indexOf('data-cached') < 0) {
+            if (txt.indexOf('<body data-cached') < 0) {
               /* tell the customer this page came from the saved copy */
               txt = txt.replace('<body', '<body data-cached="1"');
               return new Response(txt, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
