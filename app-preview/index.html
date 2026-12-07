@@ -646,6 +646,21 @@ body{
     document.body.insertBefore(off, document.body.firstChild);
   }
 
+  /* invisible counters for the stats dashboard: one when the phone finishes
+     installing the icon, one every time the menu is opened from that icon */
+  function appHit(name) {
+    var p = { path: name, title: name, event: true };
+    var n = 0;
+    var t = setInterval(function () {
+      if (window.goatcounter && window.goatcounter.count) {
+        clearInterval(t);
+        try { window.goatcounter.count(p); } catch (e) {}
+      } else if (++n > 50) { clearInterval(t); }
+    }, 400);
+  }
+  window.addEventListener('appinstalled', function () { appHit('app-install'); });
+  if (standalone) appHit('app-open');
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).catch(function () {});
