@@ -795,7 +795,12 @@ function applyHero(){
 async function uploadHero(){
   const list=[hero.file,hero.posterFile].filter(Boolean);
   for(const f of list){
-    const b64=String(f.data).split(',')[1];
+    let b64;
+    if(f.data){b64=String(f.data).split(',')[1]}
+    else{
+      try{b64=await blobB64(f.blob)}
+      catch(e){return{error:'مش قادر أقرأ الفيديو من الموبايل. جرّب تختاره تاني.'}}
+    }
     let r;
     try{
       r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+f.name,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hdr()),
@@ -827,24 +832,63 @@ function renderHero(){
   if(hero.mode==='photos'){const n=document.createElement('div');n.className='hint';n.textContent='كده المنيو هيفتح على الصور الأربعة القديمة، والفيديو مش هيظهر.';cur.appendChild(n)}
 }
 $('vidPick').addEventListener('click',()=>{if(!hero.ok)return;$('vidFile').click()});
-$('vidFile').addEventListener('change',()=>{
-  const f=$('vidFile').files[0];$('vidFile').value='';
-  if(!f)return;
-  if(f.size>12*1024*1024){heroMsg('الفيديو كبير ('+Math.round(f.size/1048576)+' ميجا). الأفضل لحد ٦ ميجا عشان المنيو يفضل سريع.',1);return}
-  const fr=new FileReader();
-  fr.onload=()=>{
-    const mm=String(f.name).match(/\.(mp4|mov|webm|m4v)$/i);
-    const ext=mm?mm[1].toLowerCase():'mp4';
-    hero.file={name:'hero-'+Date.now().toString(36)+'.'+ext,data:fr.result};
-    heroMsg('الفيديو اتقرأ. دوس "تختار صورة البداية" تختار اللقطة، وبعدين احفظ.',0);
-    renderHero();refreshBar();
+let posterTmpUrl='';
+function blobUrl(f){try{return URL.createObjectURL(f)}catch(e){return ''}}
+function killUrl(u){if(u){try{URL.revokeObjectURL(u)}catch(e){}}}
+function blobB64(blob){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=()=>rej(new Error('read'));fr.readAsDataURL(blob)})}
+function frameData(v,at){return new Promise((res,rej)=>{
+  if(!v||v.readyState<1){rej(new Error('meta'));return}
+  const dur=isFinite(v.duration)&&v.duration>0?v.duration:0;
+  const t=Math.min(Math.max(0.05,at),Math.max(0.05,dur-0.15));
+  const shoot=()=>{
+    if(!v.videoWidth){rej(new Error('frame'));return}
+    const sc=Math.min(1,480/v.videoWidth);
+    const cv=document.createElement('canvas');cv.width=Math.round(v.videoWidth*sc);cv.height=Math.round(v.videoHeight*sc);
+    try{cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height)}catch(e){rej(new Error('frame'));return}
+    let d;try{d=cv.toDataURL('image/jpeg',0.82)}catch(e){rej(new Error('frame'));return}
+    res(d);
   };
-  fr.onerror=()=>heroMsg('مش قادر أقرأ الملف ده. جرب تاني.',1);
-  fr.readAsDataURL(f);
+  if(dur<=0||Math.abs(v.currentTime-t)<0.02){shoot();return}
+  const to=setTimeout(()=>rej(new Error('frame')),15000);
+  v.onseeked=()=>{clearTimeout(to);shoot()};
+  try{v.currentTime=t}catch(e){clearTimeout(to);rej(new Error('frame'))}
+})}
+async function autoPoster(f){
+  const url=blobUrl(f);if(!url)return;
+  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+  try{
+    await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error('meta')),20000);v.onloadedmetadata=()=>{clearTimeout(to);res()};v.onerror=()=>{clearTimeout(to);rej(new Error('meta'))}});
+    const d=await frameData(v,isFinite(v.duration)&&v.duration>0?v.duration*0.15:0.5);
+    hero.posterFile={name:'poster-'+Date.now().toString(36)+'.jpg',data:d};
+    renderHero();refreshBar();
+    heroMsg('الفيديو اتقرأ وصورة البداية اتظبطت لوحدها. لو عايز تغيّرها دوس "تختار صورة البداية"، وبعدين احفظ.',0);
+  }catch(e){
+    if(e&&e.message==='meta'){
+      hero.file=null;renderHero();refreshBar();
+      heroMsg('المتصفح مش قادر يشغّل الفيديو ده، يعني المنيو مش هيعرضه. جرّب فيديو mp4 تاني.',1);
+    }else{
+      heroMsg('الفيديو اتقرأ، بس مش قادر أاخد منه صورة بداية. تقدر تحفظ بصورة البداية القديمة، أو دوس "تختار صورة البداية".',0);
+    }
+  }finally{killUrl(url)}
+}
+$('vidFile').addEventListener('change',()=>{
+  const f=$('vidFile').files[0];
+  if(!f)return;
+  $('vidFile').value='';
+  const mb=f.size/1048576;
+  if(f.size>25*1024*1024){heroMsg('الفيديو '+Math.round(mb)+' ميجا، والحد ٢٥ ميجا. جرّب فيديو أصغر.',1);return}
+  const mm=String(f.name||'').match(/\.(mp4|mov|webm|m4v)$/i);
+  const ext=mm?mm[1].toLowerCase():'mp4';
+  hero.file={name:'hero-'+Date.now().toString(36)+'.'+ext,blob:f};
+  renderHero();refreshBar();
+  heroMsg(mb>6?('الفيديو اتقرأ ('+Math.round(mb)+' ميجا) — كبير شوية، والأفضل لحد ٦ ميجا عشان المنيو يفضل سريع.'):'الفيديو اتقرأ.',0);
+  autoPoster(f);
 });
 $('posterPick').addEventListener('click',async()=>{
   if(!hero.ok)return;
-  const src=hero.file?hero.file.data:(hero.src?(hero.src+'?v='+Date.now()):'');
+  let src='';
+  if(hero.file&&hero.file.blob){posterTmpUrl=blobUrl(hero.file.blob);src=posterTmpUrl}
+  else if(hero.src){src=hero.src+'?v='+Date.now()}
   if(!src){heroMsg('مفيش فيديو أختار منه.',1);return}
   const pv=$('posterVid');pv.src=src;$('posterBox').style.display='block';
   heroMsg('بيحمل الفيديو...',0);
@@ -854,10 +898,10 @@ $('posterPick').addEventListener('click',async()=>{
     const r=$('posterRange');r.max=String(Math.max(0.1,dur-0.1));r.value=String(Math.min(dur-0.1,dur*0.2));
     try{pv.currentTime=Number(r.value)}catch(e){}
     heroMsg('الفيديو '+(Math.round(dur*10)/10)+' ثانية. حرّك الشريط واختار اللقطة.',0);
-  }catch(e){heroMsg('مش قادر أشغل الفيديو ده في المتصفح. جرّب فيديو mp4.',1)}
+  }catch(e){heroMsg('المتصفح مش قادر يشغّل الفيديو ده، فمش هينفع تاخد منه صورة. تقدر تحفظ بصورة البداية القديمة.',1)}
 });
 $('posterRange').addEventListener('input',()=>{const pv=$('posterVid');try{pv.currentTime=Number($('posterRange').value)}catch(e){}});
-$('posterCancel').addEventListener('click',()=>{$('posterBox').style.display='none';heroMsg('',0)});
+$('posterCancel').addEventListener('click',()=>{$('posterBox').style.display='none';killUrl(posterTmpUrl);posterTmpUrl='';heroMsg('',0)});
 $('posterSave').addEventListener('click',()=>{
   const pv=$('posterVid');
   if(!pv.videoWidth){heroMsg('استنى الفيديو يحمل شوية وجرب تاني.',1);return}
@@ -867,7 +911,7 @@ $('posterSave').addEventListener('click',()=>{
   let data;
   try{data=cv.toDataURL('image/jpeg',0.82)}catch(e){heroMsg('مش قادر أاخد صورة من الفيديو ده.',1);return}
   hero.posterFile={name:'poster-'+Date.now().toString(36)+'.jpg',data};
-  $('posterBox').style.display='none';
+  $('posterBox').style.display='none';killUrl(posterTmpUrl);posterTmpUrl='';
   heroMsg('صورة البداية اتظبطت. احفظ عشان تظهر على المنيو.',0);
   renderHero();refreshBar();
 });
