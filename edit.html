@@ -342,12 +342,13 @@ async function load(){
       const name=el.querySelector('b');
       const isNew=!!el.querySelector('.pm-new');
       const hotAttr=el.getAttribute('data-hot');
+      const picAttr=el.getAttribute('data-pic')||'';
       const nm=(name.firstChild&&name.firstChild.nodeType===3?name.firstChild.textContent:name.textContent.replace('NEW','')).trim();
       const d=el.querySelector('.pm-it-text span');
       const m=el.querySelector('.pm-prices .pm-m'),l=el.querySelector('.pm-prices .pm-l');
       const all=el.querySelectorAll('.pm-prices i');
       const single=(!m&&!l&&all[0])?all[0].textContent.trim():'';
-      items.push({sid:sec.id,osid:sec.id,el,name:nm,desc:d?d.textContent.trim():'',m:m?m.textContent.trim():'',l:l?l.textContent.trim():'',s:single,isNew,hot:hotAttr==='1'?'on':hotAttr==='0'?'off':'auto',removed:false,added:false,orig:null});
+      items.push({sid:sec.id,osid:sec.id,el,name:nm,desc:d?d.textContent.trim():'',m:m?m.textContent.trim():'',l:l?l.textContent.trim():'',s:single,isNew,hot:hotAttr==='1'?'on':hotAttr==='0'?'off':'auto',pic:picAttr,picFile:null,picPreview:'',removed:false,added:false,orig:null});
     });
   });
   items.forEach(i=>i.orig=sig(i));
@@ -356,7 +357,7 @@ async function load(){
   await loadBranches();renderBranches();
   $('login').classList.add('hidden');$('app').classList.remove('hidden');$('bar').classList.remove('hidden');
 }
-const sig=i=>JSON.stringify([i.name,i.desc,i.m,i.l,i.s,i.isNew,i.sid,i.hot||'auto']);
+const sig=i=>JSON.stringify([i.name,i.desc,i.m,i.l,i.s,i.isNew,i.sid,i.hot||'auto',i.pic||'']);
 const itemChanged=i=>i.removed||i.added||sig(i)!==i.orig;
 const secChanged=id=>meta[id]&&(meta[id].t!==meta[id].ot||meta[id].e!==meta[id].oe);
 const globalChanged=g=>g.val!==g.orig;
@@ -440,6 +441,7 @@ function rowFor(it){
   pr.appendChild(field('كبير (L)',it.l,v=>{it.l=v;mark(it,row)},'number'));
   pr.appendChild(field('سعر واحد',it.s,v=>{it.s=v;mark(it,row)},'number'));
   row.appendChild(pr);
+  row.appendChild(photoRow(it,row));
   const mvw=document.createElement('div');mvw.className='tools';
   const same=items.filter(i=>i.sid===it.sid&&!i.removed),k=same.indexOf(it);
   mvw.appendChild(arrow('▲','تحريك الصنف لفوق',k<=0,()=>moveItem(it,-1)));
@@ -462,6 +464,81 @@ function rowFor(it){
   const del=document.createElement('button');del.className='del';del.textContent=it.removed?'تراجع':'حذف';
   del.addEventListener('click',()=>{it.removed=!it.removed;if(it.added&&it.removed){items.splice(items.indexOf(it),1)}render()});
   t.appendChild(del);row.appendChild(t);mark(it,row);return row;
+}
+
+
+// ===== Pizza photo per item =====
+let picTarget=null;
+function prepPizza(file){
+  return new Promise(res=>{
+    const fallback=()=>{
+      const r=new FileReader();
+      r.onload=()=>{
+        let ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+        if(!ext||ext.length>5)ext='jpg';
+        res({data:r.result,ext});
+      };
+      r.onerror=()=>res(null);
+      r.readAsDataURL(file);
+    };
+    try{
+      const url=URL.createObjectURL(file);
+      const img=new Image();
+      img.onload=()=>{
+        try{
+          let w=img.naturalWidth,h=img.naturalHeight;
+          const max=900;
+          if(w>max){h=Math.round(h*max/w);w=max}
+          const c=document.createElement('canvas');c.width=w;c.height=h;
+          c.getContext('2d').drawImage(img,0,0,w,h);
+          URL.revokeObjectURL(url);
+          res({data:c.toDataURL('image/jpeg',0.78),ext:'jpg'});
+        }catch(e){URL.revokeObjectURL(url);fallback()}
+      };
+      img.onerror=()=>{URL.revokeObjectURL(url);fallback()};
+      img.src=url;
+    }catch(e){fallback()}
+  });
+}
+function picSrc(it){
+  if(it.picPreview)return it.picPreview;
+  if(!it.pic)return '';
+  return it.pic.indexOf('http')===0?it.pic:it.pic+'?v=2';
+}
+function photoRow(it,row){
+  const wrap=document.createElement('div');
+  const w=document.createElement('div');
+  w.style.cssText='display:flex;align-items:center;gap:10px;margin:6px 0 2px;flex-wrap:wrap';
+  const th=document.createElement('div');
+  th.style.cssText='width:52px;height:52px;border-radius:12px;border:1px dashed #d9cdb8;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto;font-size:11px;color:#9b918b;text-align:center';
+  const s=picSrc(it);
+  if(s){const im=document.createElement('img');im.alt='';im.style.cssText='width:100%;height:100%;object-fit:cover';im.src=s;th.textContent='';th.appendChild(im)}
+  else th.textContent='مفيش صورة';
+  w.appendChild(th);
+  const pick=document.createElement('button');pick.type='button';pick.className='ghost';pick.textContent='📷 صورة البيتزا';
+  pick.style.cssText='flex:0 0 auto';
+  pick.addEventListener('click',()=>{picTarget=it;const inp=$('picFile');inp.value='';inp.click()});
+  w.appendChild(pick);
+  if(it.pic){const cl=document.createElement('button');cl.type='button';cl.className='del';cl.textContent='شيل الصورة';
+    cl.addEventListener('click',()=>{it.pic='';it.picFile=null;it.picPreview='';render()});w.appendChild(cl)}
+  const hint=document.createElement('div');hint.className='hint';
+  hint.textContent='الصورة دي بتظهر للعميل بس لما يدوس الأيقونة الصغيرة جنب اسم الصنف — مش بتتحمل مع المنيو.';
+  wrap.appendChild(w);wrap.appendChild(hint);
+  return wrap;
+}
+async function uploadPics(){
+  const list=items.filter(i=>i.picFile);
+  for(const it of list){
+    const b64=String(it.picFile.data).split(',')[1];
+    let r;
+    try{
+      r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+it.picFile.name,{method:'PUT',
+        headers:Object.assign({'Content-Type':'application/json'},hdr()),
+        body:JSON.stringify({message:'Pizza photo from editor',content:b64,branch:BR})});
+    }catch(e){return{error:'مفيش نت أو حصل خطأ أثناء رفع الصورة. جرب تاني.'}}
+    if(!r.ok)return{error:'رفع الصورة فشل ('+r.status+'). جرب صورة تانية.'}
+  }
+  return{ok:true};
 }
 
 // ===== Slider photos management =====
@@ -701,6 +778,7 @@ function build(){
     if(it.hot==='on')el.setAttribute('data-hot','1');
     else if(it.hot==='off')el.setAttribute('data-hot','0');
     else el.removeAttribute('data-hot');
+    if(it.pic)el.setAttribute('data-pic',it.pic);else el.removeAttribute('data-pic');
   });
   // order of items inside each section (only when something moved or was added)
   if(orderDirty||items.some(i=>i.added)){
@@ -719,6 +797,18 @@ function build(){
   return {html:'<!doctype html>\n'+doc.documentElement.outerHTML+'\n'};
 }
 
+const __picInp=document.createElement('input');__picInp.type='file';__picInp.accept='image/*';__picInp.id='picFile';__picInp.style.display='none';document.body.appendChild(__picInp);
+__picInp.addEventListener('change',async e=>{
+  const f=(e.target.files||[])[0];e.target.value='';
+  if(!f||!picTarget)return;
+  msg('بنجهز الصورة...');
+  const p=await prepPizza(f);
+  if(!p){msg('في مشكلة في الصورة دي. جرب صورة تانية.','err');return}
+  const name='pz-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*46656).toString(36)+'.'+p.ext;
+  picTarget.pic=name;picTarget.picFile={name,data:p.data};picTarget.picPreview=p.data;
+  render();
+  msg('الصورة جاهزة. دوس "حفظ التعديلات" عشان تتنزل.');
+});
 $('save').addEventListener('click',async()=>{
   const btn=$('save');
   if(!dirtyCount()){msg('مفيش تعديلات للحفظ.','err');return}
@@ -757,6 +847,13 @@ $('save').addEventListener('click',async()=>{
       if(!r1.ok){msg('حفظ الفروع فشل ('+r1.status+'). جرب تاني.','err');btn.disabled=false;refreshBar();return}
       branchesOrig=brSig();
     }catch(e){msg('مفيش نت أو حصل خطأ أثناء حفظ الفروع. جرب تاني.','err');btn.disabled=false;refreshBar();return}
+    btn.textContent='بيتحفظ...';
+  }
+  if(items.some(i=>i.picFile)){
+    btn.textContent='بيرفع صور البيتزا...';
+    const up3=await uploadPics();
+    if(up3.error){msg(up3.error,'err');btn.disabled=false;refreshBar();return}
+    items.forEach(i=>{if(i.picFile){i.picFile=null;i.picPreview=''}});
     btn.textContent='بيتحفظ...';
   }
   try{
