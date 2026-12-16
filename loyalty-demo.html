@@ -135,7 +135,7 @@ h3.sec .dot{width:8px;height:8px;border-radius:50%;background:var(--pr-red)}
   <div id="viewO" style="display:none">
     <div class="panel">
       <div style="font-weight:800;font-size:15px;margin-bottom:2px">أوفر جديدة</div>
-      <div style="font-size:12.5px;color:var(--pr-muted)">أول ما تنشرها، تظهر على كارت كل عميل على طول.</div>
+      <div style="font-size:12.5px;color:var(--pr-muted)">مفيش أي عرض بيظهر للعميل غير اللي انت بتنشره بنفسك. أول ما تنشر عرض، يظهر على كارت كل عميل على طول.</div>
       <label for="ot">عنوان الأوفر</label>
       <input id="ot" placeholder="مثال: بيتزا مارجريتا + بيبسي">
       <label for="od">التفاصيل</label>
@@ -153,10 +153,7 @@ h3.sec .dot{width:8px;height:8px;border-radius:50%;background:var(--pr-red)}
 <script>
 const KEY='esraa_loyalty_demo_v1';
 const DEFAULT={
-  offers:[
-    {id:1,h:'بيتزا مارجريتا + بيبسي',b:'بـ120 جنيه بدل 150 — لحاملي الكارت بس',e:'لحد الخميس',n:false},
-    {id:2,h:'ختام مضاعف يوم الاتنين',b:'كل بيتزا كبيرة = ختمتين على الكارت',e:'كل يوم اتنين',n:false}
-  ],
+  offers:[],
   stamps:5, total:8,
   custs:[
     {id:1,n:'ناصر',p:'0100 123 4567',last:1,st:6},
