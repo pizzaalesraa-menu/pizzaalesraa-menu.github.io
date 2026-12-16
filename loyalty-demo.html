@@ -143,6 +143,15 @@ h3.sec .dot{width:8px;height:8px;border-radius:50%;background:var(--pr-red)}
       <button class="go" onclick="addOffer()">انشر الأوفر</button>
     </div>
 
+    <div class="panel" style="margin-top:12px">
+      <div style="font-weight:800;font-size:15px;margin-bottom:2px">رسالة التذكير</div>
+      <div style="font-size:12.5px;color:var(--pr-muted)">دي الرسالة اللي تتبعت للعميل لوحده لو غاب 7 أيام. اكتبها باللي تحبه، و{name} بيتحول لاسم العميل، و{days} لعدد أيام الغياب، و{stamps} لختامه، و{left} للباقي عليه.</div>
+      <label for="rm">نص الرسالة</label>
+      <textarea id="rm" style="min-height:120px"></textarea>
+      <button class="go" onclick="saveReminder()">احفظ الرسالة</button>
+      <div id="rmSaved" style="font-size:12px;color:var(--pr-green);font-weight:700;margin-top:8px;display:none">اتحفظت ✓</div>
+    </div>
+
     <h3 class="sec"><span class="dot"></span>عملاء الكارت</h3>
     <div id="custs"></div>
     <div id="notifBox2"></div>
@@ -154,6 +163,7 @@ h3.sec .dot{width:8px;height:8px;border-radius:50%;background:var(--pr-red)}
 const KEY='esraa_loyalty_demo_v1';
 const DEFAULT={
   offers:[],
+  reminder:'وحشتنا يا {name}\nبقالك {days} أيام ما دقتش بيتزا الإسراء، والفرن عندنا لسه بيسخن على طول.\nكارتك فيه {stamps} ختام، وفاضل {left} بس وتاخد بيتزا ببلاش.\nتعالى النهاردة وقول للكاشير «عندي كارت».',
   stamps:5, total:8,
   custs:[
     {id:1,n:'ناصر',p:'0100 123 4567',last:1,st:6},
@@ -189,6 +199,7 @@ function render(){
     cs.appendChild(d);
   });
 }
+function fillReminder(){const el=document.getElementById('rm'); if(el) el.value=S.reminder||''}
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 
 function showTab(w){
@@ -199,6 +210,14 @@ function showTab(w){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function saveReminder(){
+  const v=document.getElementById('rm').value.trim();
+  if(!v) return;
+  S.reminder=v; save(S);
+  const ok=document.getElementById('rmSaved'); ok.style.display='block';
+  setTimeout(()=>{ok.style.display='none'},1800);
+  remind();
+}
 function addOffer(){
   const t=document.getElementById('ot').value.trim(), d=document.getElementById('od').value.trim();
   if(!t){document.getElementById('ot').focus();return}
@@ -210,8 +229,11 @@ function addOffer(){
 }
 
 function notifHTML(name,days,stamps,left){
+  const txt=(S.reminder||'')
+    .replace(/\{name\}/g,name).replace(/\{days\}/g,days)
+    .replace(/\{stamps\}/g,stamps).replace(/\{left\}/g,left);
   return '<div class="notif"><div class="app"><img src="logo-mark.png" alt="">واتساب — بيتزا الإسراء</div>'+
-  '<div class="bubble">وحشتنا يا '+esc(name)+'<br>بقالك '+days+' أيام مجيتش، وكارتك فيه '+stamps+' ختام — فاضل '+left+' بس وتاخد بيتزا ببلاش.<br>تعالى النهاردة وقول للكاشير «عندي كارت».'+
+  '<div class="bubble">'+esc(txt).replace(/\n/g,'<br>')+
   '<span class="meta">3:02 م ✓✓</span></div></div>';
 }
 function remind(){
@@ -226,6 +248,7 @@ function remind2(id){
 function hideNotif(){document.getElementById('notifBox').innerHTML='';document.getElementById('notifBox2').innerHTML=''}
 
 render();
+fillReminder();
 if(location.hash==='#shop'){showTab('o')}
 if(location.hash==='#remind'){remind();document.getElementById('notifBox').scrollIntoView({block:'center'})}
 </script>
