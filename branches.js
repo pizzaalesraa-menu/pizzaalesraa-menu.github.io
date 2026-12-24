@@ -19,6 +19,7 @@
   ].join('\n');
 
   var BRANCHES = [
+    { name: 'فرع قناة السويس 📍', addr: 'شارع قناة السويس - بعد ريماس لاند', map: 'https://www.google.com/maps/search/?api=1&query=31.050549%2C31.4003311' },
     { name: 'فرع طنطا 📍', addr: 'الإستاد شارع الحياة بجوار حديقة الطفل وجزارة هندي وأمام معرض أباظة للسيارات', map: 'https://maps.app.goo.gl/nVXSjhBgGNLtvV8m9' },
     { name: 'فرع ميت غمر 📍', addr: 'شارع بورسعيد أمام مطبعة السعادة', map: 'https://maps.app.goo.gl/THs2fjnDKBFiU2YG8' },
     { name: 'فرع السنبلاوين 📍', addr: 'شارع الزراعية بجوار ماك للسجاد', map: 'https://maps.app.goo.gl/mSYQ3pnscGAVcW159' },
