@@ -851,7 +851,7 @@ function renderCart(){
   cart.lines.forEach(function(l, i){
     var li = document.createElement('li');
     li.className = 'c-line';
-    var chip = l.crust ? '<span class="c-chip">حشو أطراف كيري' + (l.cfee ? ' (+' + money(l.cfee) + ')' : '') + '</span>' : '';
+    var chip = l.crust ? '<span class="c-chip">حشو أطراف كيري' + (l.cfee ? ' +' + money(l.cfee) : '') + '</span>' : '';
     var note = l.note ? '<span class="c-lnote">ملاحظة: ' + l.note + '</span>' : '';
     li.innerHTML =
       '<div class="c-line-t"><b>' + l.name + (l.label ? ' <small style="display:inline;font-size:12px;color:#6b625c">(' + l.label + ')</small>' : '') + '</b>' +
@@ -1044,21 +1044,18 @@ function buildMessage(){
   L.push('*' + orderStamp() + '*');
   L.push('');
 
-  /* customer */
-  L.push('*بيانات العميل*');
-  L.push(f('الاسم', cart.name.trim()));
-  L.push(f('رقم ١', cart.phone1.trim()));
-  if(cart.phone2.trim()) L.push(f('رقم ٢', cart.phone2.trim()));
-  L.push('');
-
-  /* delivery */
-  L.push('*بيانات التوصيل*');
-  L.push('*الفرع:* *' + cart.branch + '*');
-  L.push(f('الطريقة', cart.mode === 'pickup' ? 'استلام من الفرع' : 'توصيل'));
+  /* branch and method first — the eye lands here */
+  L.push('*' + cart.branch + '* — ' + (cart.mode === 'pickup' ? 'استلام' : 'توصيل'));
   if(cart.mode === 'delivery'){
     L.push(f('الزون', cart.zone));
     L.push(f('العنوان', cart.address.trim()));
   }
+  L.push('');
+
+  /* customer */
+  L.push(f('الاسم', cart.name.trim()));
+  L.push(f('الموبايل', cart.phone1.trim()));
+  if(cart.phone2.trim()) L.push(f('رقم ٢', cart.phone2.trim()));
   L.push('');
 
   /* items */
@@ -1066,19 +1063,21 @@ function buildMessage(){
   cart.lines.forEach(function(l, i){
     var tag = (DATA.tags && DATA.tags[l.sec]) || '';
     if(tag && l.name.indexOf(tag) === 0) tag = '';
-    L.push('*' + (i+1) + ')* ' + (tag ? tag + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
+    L.push((i+1) + ') ' + (tag ? tag + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
            ' × ' + l.qty + ' = ' + money((l.price + (l.cfee || 0)) * l.qty));
-    if(l.crust) L.push('     \u2022 حشو أطراف كيري' + (l.cfee ? ' (+' + money(l.cfee) + ')' : ''));
-    if(l.note) L.push('     \u2022 ملاحظة: ' + l.note);
+    if(l.crust) L.push('   - حشو أطراف كيري' + (l.cfee ? ' +' + money(l.cfee) : ''));
+    if(l.note) L.push('   - ملاحظة: ' + l.note);
   });
   L.push('');
 
-  /* totals + payment */
-  L.push('*الحساب*');
-  L.push(f('الإجمالي قبل التوصيل', money(subtotal())));
-  if(cart.mode === 'delivery') L.push(f('رسوم التوصيل — ' + cart.zone, money(zoneFee())));
-  else L.push(f('رسوم التوصيل', '0 ج.م (استلام من الفرع)'));
-  L.push(f('الإجمالي النهائي', money(total())));
+  /* totals */
+  if(cart.mode === 'delivery'){
+    L.push(f('الإجمالي قبل التوصيل', money(subtotal())));
+    L.push(f('التوصيل — ' + cart.zone, money(zoneFee())));
+    L.push(f('الإجمالي النهائي', money(total())));
+  } else {
+    L.push(f('الإجمالي', money(total())));
+  }
   L.push('');
   L.push('*\u{1F4B5} الدفع نقدي فقط عند استلام الأوردر*');
   L.push('');
