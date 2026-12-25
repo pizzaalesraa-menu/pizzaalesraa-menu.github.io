@@ -451,7 +451,6 @@ body{
   font:900 22px/1 'Segoe UI',Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;
   cursor:pointer;box-shadow:0 4px 10px rgba(193,18,31,.35);padding:0 0 2px}
 .c-add:active{transform:scale(.94)}
-.c-add.on{background:#0F7B4A;box-shadow:0 4px 10px rgba(15,123,74,.35)}
 .c-add span{pointer-events:none}
 
 /* bottom cart bar */
@@ -467,7 +466,6 @@ body{
 .c-bar-info small{display:block;font-size:12px;color:#F3C9A0;font-weight:700}
 .c-bar-btn{flex:0 0 auto;border:0;background:#C1121F;color:#fff;font:900 14px/1 'Segoe UI',Tahoma,Arial,sans-serif;
   padding:14px 18px;border-radius:12px;cursor:pointer}
-.c-bar-btn:active{transform:scale(.97)}
 
 /* sheets */
 .c-sheet{position:fixed;inset:0;z-index:2147483000;background:rgba(20,14,12,.55);display:none;
@@ -478,14 +476,32 @@ body{
 .c-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .c-head h3{margin:0;font-size:17px;font-weight:900;color:#8F0D17}
 .c-x{background:none;border:0;font-size:26px;line-height:1;color:#6b625c;cursor:pointer;padding:0 4px}
-.c-sub{margin:0 0 12px;font-size:13px;color:#6b625c;line-height:1.6}
-.c-sizes{display:flex;gap:8px;margin:4px 0 14px}
+.c-lbl{display:block;font-size:12.5px;font-weight:800;color:#4a4440;margin:12px 0 5px}
+.c-sizes{display:flex;gap:8px;margin:4px 0 6px}
 .c-size{flex:1 1 0;border:2px solid #eadfd0;background:#fff;border-radius:14px;padding:10px 6px;cursor:pointer;
   font-family:inherit;text-align:center}
 .c-size b{display:block;font-size:13px;color:#4a4440;font-weight:800}
 .c-size i{display:block;font-style:normal;font-size:17px;font-weight:900;color:#8F0D17;margin-top:2px}
 .c-size.sel{border-color:#C1121F;background:#FFF1F1}
-.c-qty{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px;
+.c-crust{display:flex;gap:8px;margin:4px 0 6px}
+.c-crust button{flex:1 1 0;border:2px solid #eadfd0;background:#fff;border-radius:14px;padding:11px 8px;cursor:pointer;
+  font:800 14px/1.2 'Segoe UI',Tahoma,Arial,sans-serif;color:#4a4440}
+.c-crust button.sel{border-color:#C1121F;background:#FFF1F1;color:#8F0D17}
+.c-zpick{margin-top:6px;max-height:196px;overflow:auto;border:1px solid #eadfd0;border-radius:12px;background:#fff}
+.c-zrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;
+  background:none;border:0;border-bottom:1px solid #f4ece0;padding:11px 12px;cursor:pointer;text-align:right;
+  font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:13.5px;line-height:1.3;color:#1B1B1B;font-weight:700}
+.c-zrow:last-child{border-bottom:0}
+.c-zrow i{font-style:normal;color:#8F0D17;font-weight:900;font-size:13px;flex:0 0 auto}
+.c-zrow.on{background:#FFF1F1}
+.c-zempty{padding:12px;font-size:12.5px;color:#6b625c;line-height:1.6}
+.c-zmore{padding:10px 12px;font-size:12px;color:#8F0D17;background:#FFF6E8;font-weight:800}
+.c-crustfee{margin:2px 0 0;font-size:12.5px;font-weight:800;color:#8F0D17;background:#FFF1F1;border-radius:8px;padding:6px 9px}
+.c-inp,.c-area{width:100%;box-sizing:border-box;border:2px solid #eadfd0;border-radius:12px;background:#fff;
+  padding:11px 12px;font:600 14px/1.5 'Segoe UI',Tahoma,Arial,sans-serif;color:#1B1B1B}
+.c-area{min-height:56px;resize:vertical}
+.c-inp:focus,.c-area:focus{outline:0;border-color:#C1121F}
+.c-qty{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 6px;
   background:#FFF6E8;border-radius:14px;padding:8px 10px}
 .c-qty-lbl{font-size:14px;font-weight:800;color:#4a4440}
 .c-step{display:flex;align-items:center;gap:12px}
@@ -494,24 +510,28 @@ body{
 .c-step button:disabled{opacity:.35;border-color:#c9c0b6;color:#c9c0b6}
 .c-step span{min-width:26px;text-align:center;font-size:17px;font-weight:900}
 .c-total-row{display:flex;align-items:center;justify-content:space-between;border-top:2px dashed #eadfd0;
-  padding-top:12px;margin-top:4px;font-weight:900;font-size:16px}
+  padding-top:12px;margin-top:10px;font-weight:900;font-size:16px}
 .c-total-row em{font-style:normal;color:#8F0D17;font-size:19px}
 .c-btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;cursor:pointer;
   font:900 16px/1.2 'Segoe UI',Tahoma,Arial,sans-serif}
 .c-btn-main{background:#C1121F;color:#fff;margin-top:12px}
 .c-btn-wa{background:#0F7B4A;color:#fff;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;
-  text-decoration:none}
+  text-decoration:none;box-sizing:border-box}
 .c-btn:disabled{background:#d8d2ca;color:#8b8279;cursor:not-allowed}
 .c-btn-wa.off{background:#d8d2ca;color:#8b8279;pointer-events:none}
 
 /* cart lines */
 .c-lines{margin:0 0 6px;padding:0;list-style:none}
-.c-line{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #f0e6d8}
+.c-line{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #f0e6d8}
 .c-line:last-child{border-bottom:0}
 .c-line-t{flex:1 1 auto;min-width:0}
 .c-line-t b{display:block;font-size:14.5px;font-weight:900}
 .c-line-t small{display:block;font-size:12.5px;color:#6b625c;margin-top:2px}
 .c-line-t i{font-style:normal;color:#8F0D17;font-weight:900;font-size:14px}
+.c-chip{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:800;color:#8F0D17;background:#FFF1F1;
+  border:1px solid #f3b8bf;border-radius:999px;padding:2px 8px}
+.c-lnote{display:block;margin-top:4px;font-size:12px;color:#4a4440;background:#FFF6E8;border-right:3px solid #F09A3C;
+  border-radius:8px;padding:4px 8px;line-height:1.5;word-break:break-word}
 .c-line-r{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .c-mini{display:flex;align-items:center;gap:8px}
 .c-mini button{width:30px;height:30px;border-radius:50%;border:1.5px solid #C1121F;background:#fff;color:#C1121F;
@@ -520,14 +540,19 @@ body{
 .c-del{background:none;border:0;color:#9b9188;font-size:12px;cursor:pointer;text-decoration:underline;padding:0}
 .c-empty{text-align:center;color:#6b625c;font-size:14px;padding:18px 0}
 
-/* order details */
-.c-sec-t{font-size:13px;font-weight:900;color:#8F0D17;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
+/* totals + details */
+.c-sum{background:#FFF6E8;border-radius:14px;padding:10px 12px;margin-top:10px}
+.c-sum div{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:#4a4440;padding:3px 0}
+.c-sum div.big{border-top:1px dashed #e0d2bd;margin-top:6px;padding-top:8px;font-size:17px;color:#8F0D17;font-weight:900}
+.c-sec-t{font-size:13px;font-weight:900;color:#8F0D17;margin:18px 0 8px;display:flex;align-items:center;gap:6px}
 .c-field{margin-bottom:10px}
 .c-field label{display:block;font-size:12.5px;font-weight:800;color:#4a4440;margin-bottom:5px}
-.c-field select,.c-field textarea{width:100%;box-sizing:border-box;border:2px solid #eadfd0;border-radius:12px;
+.c-field select,.c-field textarea,.c-field input{width:100%;box-sizing:border-box;border:2px solid #eadfd0;border-radius:12px;
   background:#fff;padding:12px;font:600 14px/1.5 'Segoe UI',Tahoma,Arial,sans-serif;color:#1B1B1B}
 .c-field textarea{min-height:62px;resize:vertical}
-.c-field select:focus,.c-field textarea:focus{outline:0;border-color:#C1121F}
+.c-field select:focus,.c-field textarea:focus,.c-field input:focus{outline:0;border-color:#C1121F}
+.c-two{display:flex;gap:8px}
+.c-two>*{flex:1 1 0;min-width:0}
 .c-modes{display:flex;gap:8px}
 .c-mode{flex:1 1 0;border:2px solid #eadfd0;background:#fff;border-radius:12px;padding:12px 8px;cursor:pointer;
   font:800 14px/1.2 'Segoe UI',Tahoma,Arial,sans-serif;color:#4a4440}
@@ -541,6 +566,7 @@ body{
 @media (max-width:420px){
   .c-add{width:32px;height:32px;font-size:20px}
   .pm-it{gap:8px}
+  .c-toast{font-size:12.5px;padding:9px 14px}
 }
 
 </style>
@@ -564,7 +590,18 @@ body{
 <div class="c-sheet" id="cAddSheet">
   <div class="c-card">
     <div class="c-head"><h3 id="cAddName"></h3><button class="c-x" id="cAddClose" type="button" aria-label="إغلاق">&times;</button></div>
+    <span class="c-lbl" id="cSizeLbl">الحجم</span>
     <div class="c-sizes" id="cAddSizes"></div>
+    <div id="cCrustWrap" style="display:none">
+      <span class="c-lbl">حشو أطراف كيري</span>
+      <div class="c-crust" id="cCrust">
+        <button type="button" data-crust="نعم">نعم</button>
+        <button type="button" data-crust="بدون">بدون</button>
+      </div>
+      <p class="c-crustfee" id="cCrustFee" style="display:none"></p>
+    </div>
+    <span class="c-lbl">ملاحظة على الصنف (اختياري)</span>
+    <textarea class="c-area" id="cNote" placeholder="مثال: تقطيع صغير، بدون بصل، صوص زيادة"></textarea>
     <div class="c-qty">
       <span class="c-qty-lbl">الكمية</span>
       <div class="c-step">
@@ -582,9 +619,27 @@ body{
   <div class="c-card">
     <div class="c-head"><h3>طلبك</h3><button class="c-x" id="cCartClose" type="button" aria-label="إغلاق">&times;</button></div>
     <ul class="c-lines" id="cLines"></ul>
-    <div class="c-total-row"><span>الإجمالي</span><em id="cCartTotal"></em></div>
+    <div class="c-sum">
+      <div><span>إجمالي الأصناف</span><b id="cSumSub"></b></div>
+      <div id="cSumFeeRow"><span id="cSumFeeLbl">التوصيل</span><b id="cSumFee"></b></div>
+      <div class="big"><span>الإجمالي</span><b id="cCartTotal"></b></div>
+    </div>
 
     <div class="c-sec-t">بيانات الطلب</div>
+    <div class="c-field">
+      <label for="cName">الاسم</label>
+      <input id="cName" type="text" autocomplete="name" placeholder="اسم العميل">
+    </div>
+    <div class="c-two">
+      <div class="c-field">
+        <label for="cPhone1">رقم الموبايل</label>
+        <input id="cPhone1" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      </div>
+      <div class="c-field">
+        <label for="cPhone2">رقم تاني (اختياري)</label>
+        <input id="cPhone2" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
+      </div>
+    </div>
     <div class="c-field">
       <label for="cBranch">الفرع</label>
       <select id="cBranch"><option value="">اختار الفرع</option></select>
@@ -596,6 +651,11 @@ body{
         <button type="button" class="c-mode" data-mode="pickup">استلام من الفرع</button>
       </div>
     </div>
+    <div class="c-field" id="cZoneWrap">
+      <label for="cZoneQ">المنطقة (الزون) — اكتب واختار</label>
+      <input id="cZoneQ" class="c-inp" type="search" autocomplete="off" placeholder="اكتب اسم المنطقة...">
+      <div class="c-zpick" id="cZoneList"></div>
+    </div>
     <div class="c-field" id="cAddrWrap">
       <label for="cAddress">العنوان (الشارع والمنطقة)</label>
       <textarea id="cAddress" placeholder="مثال: شارع بورسعيد، أمام مطبعة السعادة، الدور التالت"></textarea>
@@ -603,23 +663,41 @@ body{
 
     <div class="c-hint" id="cHint"></div>
     <a class="c-btn c-btn-wa" id="cSend" href="#" target="_blank" rel="noopener">أرسل الطلب على واتساب</a>
-    <p class="c-note">هيتفتح واتساب والرسالة مكتوبة وجاهزة — انت بس تبعتـها. رسوم التوصيل بتتحدد معاكم في نفس المحادثة.</p>
+    <p class="c-note">هيتفتح واتساب والرسالة مكتوبة وجاهزة — انت بس تبعتـها.</p>
   </div>
 </div>
 
 <script>
 (function(){
-/* ====== order destination: change this one number to move orders ====== */
+/* ======================================================================
+   ORDER DESTINATION — the WhatsApp number the order message opens on
+   ====================================================================== */
 var WA_NUMBER = "201063922247";
-/* ===================================================================== */
 
-var DATA = {"items": [{"id": "chicken-0", "name": "دجاج", "sec": "chicken", "desc": "قطع الدجاج الطازج مع الفلفل والزيتون", "vars": [{"label": "M", "price": 155}, {"label": "L", "price": 200}]}, {"id": "chicken-1", "name": "استربس (حار - بارد)", "sec": "chicken", "desc": "صدور دجاج مقرمشة", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 220}]}, {"id": "chicken-2", "name": "تشيكن شيدر", "sec": "chicken", "desc": "دجاج مع صوص الشيدر الطبيعي", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 215}]}, {"id": "chicken-3", "name": "تشيكن باربكيو", "sec": "chicken", "desc": "دجاج مع صوص الباربيكيو", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 215}]}, {"id": "chicken-4", "name": "تشيكن رانش", "sec": "chicken", "desc": "دجاج مع صوص الرانش", "vars": [{"label": "M", "price": 170}, {"label": "L", "price": 220}]}, {"id": "chicken-5", "name": "شيش طاووق", "sec": "chicken", "desc": "قطع شيش طاووق مع الفلفل والزيتون", "vars": [{"label": "M", "price": 160}, {"label": "L", "price": 210}]}, {"id": "chicken-6", "name": "مكس دجاج", "sec": "chicken", "desc": "دجاج طازج ودجاج مقرمش", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 210}]}, {"id": "chicken-7", "name": "سوبريم دجاج", "sec": "chicken", "desc": "دجاج وتركي مدخن ومشروم", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 215}]}, {"id": "chicken-8", "name": "فاهيتا دجاج", "sec": "chicken", "desc": "دجاج وبصل وفلفل ومشروم وباربيكيو", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 215}]}, {"id": "cheese-0", "name": "مرجريتا", "sec": "cheese", "desc": "صوص البيتزا مع الجبنة الموتزاريلا مع الزيتون", "vars": [{"label": "M", "price": 130}, {"label": "L", "price": 170}]}, {"id": "cheese-1", "name": "خضروات", "sec": "cheese", "desc": "فلفل ألوان وشرائح البصل والزيتون", "vars": [{"label": "M", "price": 135}, {"label": "L", "price": 175}]}, {"id": "cheese-2", "name": "مكس تشيز", "sec": "cheese", "desc": "شيدر وجبن رومي وكيري وموتزاريلا مع الفلفل والزيتون", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 220}]}, {"id": "cheese-3", "name": "مشروم", "sec": "cheese", "desc": "مشروم وفلفل وزيتون", "vars": [{"label": "M", "price": 140}, {"label": "L", "price": 185}]}, {"id": "meat-0", "name": "هوت دوج", "sec": "meat", "desc": "شرائح هوت دوج", "vars": [{"label": "M", "price": 150}, {"label": "L", "price": 195}]}, {"id": "meat-1", "name": "سلامي", "sec": "meat", "desc": "شرائح سلامي", "vars": [{"label": "M", "price": 150}, {"label": "L", "price": 195}]}, {"id": "meat-2", "name": "بسطرمة", "sec": "meat", "desc": "شرائح البسطرمة مع الجبن", "vars": [{"label": "M", "price": 160}, {"label": "L", "price": 215}]}, {"id": "meat-3", "name": "لحم مفروم", "sec": "meat", "desc": "لحم مفروم وفلفل وزيتون", "vars": [{"label": "M", "price": 155}, {"label": "L", "price": 200}]}, {"id": "meat-4", "name": "سجق", "sec": "meat", "desc": "سجق متبل ومجهز", "vars": [{"label": "M", "price": 155}, {"label": "L", "price": 200}]}, {"id": "meat-5", "name": "سجق كيري", "sec": "meat", "desc": "سجق مع الجبنة الكيري والخيار المخلل", "vars": [{"label": "M", "price": 170}, {"label": "L", "price": 215}]}, {"id": "meat-6", "name": "بسطرمة كيري", "sec": "meat", "desc": "بسطرمة مع الجبنة الكيري", "vars": [{"label": "M", "price": 170}, {"label": "L", "price": 220}]}, {"id": "meat-7", "name": "سماش برجر", "sec": "meat", "desc": "برجر بقري ومكس جبن وصوص التكساس", "vars": [{"label": "M", "price": 185}, {"label": "L", "price": 250}]}, {"id": "meat-8", "name": "مكس لحوم", "sec": "meat", "desc": "سجق ومفروم وبسطرمة", "vars": [{"label": "M", "price": 175}, {"label": "L", "price": 225}]}, {"id": "meat-9", "name": "سوبريم لحوم", "sec": "meat", "desc": "لحم مفروم وهوت دوج وببروني", "vars": [{"label": "M", "price": 160}, {"label": "L", "price": 210}]}, {"id": "meat-10", "name": "ببروني", "sec": "meat", "desc": "ببروني وموتزريلا", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 220}]}, {"id": "sea-0", "name": "تونة", "sec": "sea", "desc": "تونة مع البصل والفلفل الألوان", "vars": [{"label": "", "price": 225}]}, {"id": "sea-1", "name": "سي فود", "sec": "sea", "desc": "جمبري وكابوريا", "vars": [{"label": "M", "price": 235}, {"label": "L", "price": 300}]}, {"id": "sea-2", "name": "سي فود رانش", "sec": "sea", "desc": "جمبري وكابوريا بصوص الرانش", "vars": [{"label": "M", "price": 245}, {"label": "L", "price": 320}]}, {"id": "mixes-0", "name": "كرانشي (حار - بارد)", "sec": "mixes", "desc": "دجاج مقرمش وهوت دوج", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 220}]}, {"id": "mixes-1", "name": "كرانشي تشيز", "sec": "mixes", "desc": "دجاج مقرمش وهوت دوج وصوص الشيدر", "vars": [{"label": "M", "price": 175}, {"label": "L", "price": 230}]}, {"id": "mixes-2", "name": "كرانشي تشيلي حار", "sec": "mixes", "desc": "دجاج مقرمش وهوت دوج وصوص التشيلي", "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 230}]}, {"id": "mixes-3", "name": "بسطرمة تشيكن باربكيو", "sec": "mixes", "desc": "بسطرمة وقطع الفراخ وباربيكيو", "vars": [{"label": "M", "price": 175}, {"label": "L", "price": 225}]}, {"id": "mixes-4", "name": "دبل استربس", "sec": "mixes", "desc": "طبقتين من البيتزا بينهما قطع استربس و تركي مدخن و جبنه كيري مع قطع بيبروني+بطاطس+صوص شيدر", "vars": [{"label": "", "price": 220}]}, {"id": "mixes-5", "name": "دبل برجر", "sec": "mixes", "desc": "طبقتين من البيتزا بينهما قطعة برجر و جبنه شيدر وقطع بيف بيكن +بطاطس+صوص تكساس", "vars": [{"label": "", "price": 280}]}, {"id": "mixes-6", "name": "بيكن تشيكن رانش", "sec": "mixes", "desc": "دجاج وبيف بيكن وصوص الرانش", "vars": [{"label": "M", "price": 190}, {"label": "L", "price": 260}]}, {"id": "mixes-7", "name": "هاواي", "sec": "mixes", "desc": "دجاج وبيف بيكن وأناناس", "vars": [{"label": "M", "price": 205}, {"label": "L", "price": 270}]}, {"id": "mixes-8", "name": "هاواي تشيلي", "sec": "mixes", "desc": "استربس حار وبيف بيكن وأناناس وتشيلي", "vars": [{"label": "M", "price": 210}, {"label": "L", "price": 280}]}, {"id": "mixes-9", "name": "سموكد بيف", "sec": "mixes", "desc": "بيف بيكن مع تركي مدخن وسلامي", "vars": [{"label": "M", "price": 190}, {"label": "L", "price": 275}]}, {"id": "add-0", "name": "حشو أطراف", "sec": "add", "desc": "جبنه كيري فقط", "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 45}]}, {"id": "add-1", "name": "موتزاريلا", "sec": "add", "desc": "", "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 45}]}, {"id": "add-2", "name": "جبنه كيري", "sec": "add", "desc": "", "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 40}]}, {"id": "add-3", "name": "جبنه رومي", "sec": "add", "desc": "", "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 40}]}, {"id": "add-4", "name": "سي فود", "sec": "add", "desc": "", "vars": [{"label": "M", "price": 80}, {"label": "L", "price": 100}]}, {"id": "add-5", "name": "لحوم وفراخ", "sec": "add", "desc": "", "vars": [{"label": "M", "price": 40}, {"label": "L", "price": 50}]}, {"id": "add-6", "name": "مشروم", "sec": "add", "desc": "", "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 40}]}, {"id": "add-7", "name": "هالبينو", "sec": "add", "desc": "", "vars": [{"label": "M", "price": 5}, {"label": "L", "price": 10}]}, {"id": "add-8", "name": "صوصات", "sec": "add", "desc": "تكساس · رانش · باربكيو · تشيلي · شيدر", "vars": [{"label": "M", "price": 20}, {"label": "L", "price": 25}]}, {"id": "add-9", "name": "اناناس", "sec": "add", "desc": "", "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 45}]}, {"id": "add-10", "name": "تركي مدخن", "sec": "add", "desc": "", "vars": [{"label": "M", "price": 45}, {"label": "L", "price": 55}]}, {"id": "fries-0", "name": "بطاطس فارم", "sec": "fries", "desc": "", "vars": [{"label": "", "price": 35}]}, {"id": "fries-1", "name": "بطاطس كريسبي", "sec": "fries", "desc": "", "vars": [{"label": "", "price": 45}]}, {"id": "fries-2", "name": "بطاطس شيدر", "sec": "fries", "desc": "", "vars": [{"label": "", "price": 55}]}, {"id": "fries-3", "name": "بطاطس شيدر هالبينو", "sec": "fries", "desc": "", "vars": [{"label": "", "price": 60}]}, {"id": "fries-4", "name": "بطاطس تشيكن رانش", "sec": "fries", "desc": "", "vars": [{"label": "", "price": 95}]}, {"id": "fries-5", "name": "بطاطس تشيكن شيدر", "sec": "fries", "desc": "", "vars": [{"label": "", "price": 95}]}, {"id": "fries-6", "name": "بطاطس ويدجز", "sec": "fries", "desc": "", "vars": [{"label": "", "price": 35}]}, {"id": "fries-7", "name": "فاملي فرايز", "sec": "fries", "desc": "متاحه صاله فقط", "vars": [{"label": "", "price": 75}]}, {"id": "fries-8", "name": "تشيكن وينجز حار او بارد", "sec": "fries", "desc": "متاحه صاله فقط", "vars": [{"label": "", "price": 65}]}, {"id": "crepes-0", "name": "كريب بطاطس", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 80}, {"label": "رول", "price": 90}]}, {"id": "crepes-1", "name": "مكس تشيز", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 100}, {"label": "رول", "price": 130}]}, {"id": "crepes-2", "name": "هوت دوج", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 100}, {"label": "رول", "price": 125}]}, {"id": "crepes-3", "name": "كفته", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 105}, {"label": "رول", "price": 135}]}, {"id": "crepes-4", "name": "برجر لحم", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 110}, {"label": "رول", "price": 135}]}, {"id": "crepes-5", "name": "مكس لحوم", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 115}, {"label": "رول", "price": 150}]}, {"id": "crepes-6", "name": "شاورما دجاج", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 115}, {"label": "رول", "price": 135}]}, {"id": "crepes-7", "name": "استربس (حار - بارد)", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 120}, {"label": "رول", "price": 145}]}, {"id": "crepes-8", "name": "كوردن بلو", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 105}, {"label": "رول", "price": 135}]}, {"id": "crepes-9", "name": "فاهيتا دجاج", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 115}, {"label": "رول", "price": 145}]}, {"id": "crepes-10", "name": "سوبر كرانشي (حار - بارد)", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 125}, {"label": "رول", "price": 150}]}, {"id": "crepes-11", "name": "زنجر (حار - بارد)", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 125}, {"label": "رول", "price": 150}]}, {"id": "crepes-12", "name": "مكس دجاج", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 130}, {"label": "رول", "price": 160}]}, {"id": "crepes-13", "name": "سي فوود", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 180}, {"label": "رول", "price": 255}]}, {"id": "crepes-14", "name": "كريب شيش طاوق", "sec": "crepes", "desc": "", "vars": [{"label": "عادي", "price": 105}, {"label": "رول", "price": 135}]}, {"id": "crepemix-0", "name": "كرانشي تشيلي حار", "sec": "crepemix", "desc": "", "vars": [{"label": "مثلث", "price": 130}]}, {"id": "crepemix-1", "name": "زنجر تشيلي حار", "sec": "crepemix", "desc": "", "vars": [{"label": "مثلث", "price": 135}]}, {"id": "crepemix-2", "name": "سويت تشيلي حار", "sec": "crepemix", "desc": "", "vars": [{"label": "مثلث", "price": 130}]}, {"id": "crepemix-3", "name": "مكس تشيكن رانش", "sec": "crepemix", "desc": "", "vars": [{"label": "مثلث", "price": 140}]}, {"id": "crepemix-4", "name": "الاسراء", "sec": "crepemix", "desc": "", "vars": [{"label": "مثلث", "price": 140}]}, {"id": "shawarma-0", "name": "ساندوتش سوري دجاج", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 95}]}, {"id": "shawarma-1", "name": "ساندوتش بطاطس تشيز", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 55}]}, {"id": "shawarma-2", "name": "ساندوتش كفته تشيز", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 100}]}, {"id": "shawarma-3", "name": "ساندوتش استربس تشيز (حار - بارد)", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 115}]}, {"id": "shawarma-4", "name": "فتة شاورما دجاج", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 125}]}, {"id": "shawarma-5", "name": "وجبة عربي دجاج", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 130}]}, {"id": "shawarma-6", "name": "ربع كيلو شاورما", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 190}]}, {"id": "shawarma-7", "name": "نص كيلو شاورما", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 350}]}, {"id": "shawarma-8", "name": "وجبة رز وشاورما", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 135}]}, {"id": "shawarma-9", "name": "وجبة ثري ميلز", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 175}]}, {"id": "shawarma-10", "name": "وجبة ريزو بصوص تشيلي حار", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 140}]}, {"id": "shawarma-11", "name": "طبق رز بسمتي", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 45}]}, {"id": "shawarma-12", "name": "التوميه", "sec": "shawarma", "desc": "", "vars": [{"label": "", "price": 20}]}, {"id": "kids-0", "name": "استربس", "sec": "kids", "desc": "4 اسلايز مع عصير ولعبة اطفال", "vars": [{"label": "", "price": 75}]}, {"id": "kids-1", "name": "دجاج", "sec": "kids", "desc": "4 اسلايز مع عصير ولعبة اطفال", "vars": [{"label": "", "price": 75}]}, {"id": "kids-2", "name": "فور تشيز", "sec": "kids", "desc": "4 اسلايز مع عصير ولعبة اطفال", "vars": [{"label": "", "price": 75}]}, {"id": "kids-3", "name": "مرجريتا", "sec": "kids", "desc": "صوص طماطم مع الجبنة الموتزريلا مع عصير ولعبة اطفال", "vars": [{"label": "", "price": 60}]}, {"id": "drinks-0", "name": "في كولا", "sec": "drinks", "desc": "", "vars": [{"label": "", "price": 25}]}, {"id": "drinks-1", "name": "بيج كولا", "sec": "drinks", "desc": "360mml", "vars": [{"label": "", "price": 20}]}, {"id": "drinks-2", "name": "مياه", "sec": "drinks", "desc": "صغيره", "vars": [{"label": "", "price": 10}]}, {"id": "drinks-3", "name": "عصير جهينه", "sec": "drinks", "desc": "", "vars": [{"label": "", "price": 20}]}, {"id": "drinks-4", "name": "بيج كولا لتر وربع", "sec": "drinks", "desc": "", "vars": [{"label": "", "price": 40}]}, {"id": "sides-0", "name": "علبة شيدر", "sec": "sides", "desc": "", "vars": [{"label": "", "price": 45}]}, {"id": "sides-1", "name": "علبة رانش", "sec": "sides", "desc": "", "vars": [{"label": "", "price": 45}]}, {"id": "sides-2", "name": "علبة باربكيو", "sec": "sides", "desc": "", "vars": [{"label": "", "price": 40}]}, {"id": "sides-3", "name": "علبة تكساس", "sec": "sides", "desc": "", "vars": [{"label": "", "price": 40}]}, {"id": "sides-4", "name": "علبة تشيلي حار", "sec": "sides", "desc": "", "vars": [{"label": "", "price": 45}]}, {"id": "sides-5", "name": "بوكس الصوصات", "sec": "sides", "desc": "", "vars": [{"label": "", "price": 120}]}, {"id": "secmx2eui9q-0", "name": "كلوسلو", "sec": "secmx2eui9q", "desc": "", "vars": [{"label": "", "price": 40}]}, {"id": "secmx2eui9q-1", "name": "بينز سلاط", "sec": "secmx2eui9q", "desc": "", "vars": [{"label": "", "price": 40}]}, {"id": "secmx2eui9q-2", "name": "الاروس سلاط", "sec": "secmx2eui9q", "desc": "", "vars": [{"label": "", "price": 40}]}, {"id": "secmx2eui9q-3", "name": "بترود سلاط بنجر", "sec": "secmx2eui9q", "desc": "", "vars": [{"label": "", "price": 40}]}, {"id": "secmx2eui9q-4", "name": "بطاطس مايونيز", "sec": "secmx2eui9q", "desc": "", "vars": [{"label": "", "price": 25}]}, {"id": "secmx2eui9q-5", "name": "زبادي سلاط", "sec": "secmx2eui9q", "desc": "", "vars": [{"label": "", "price": 25}]}, {"id": "secmx2eui9q-6", "name": "مخلل", "sec": "secmx2eui9q", "desc": "", "vars": [{"label": "", "price": 10}]}, {"id": "secmx2eui9q-7", "name": "بوكس السلاطات", "sec": "secmx2eui9q", "desc": "", "vars": [{"label": "", "price": 99}]}], "sections": {"chicken": "بيتزا دجاج", "cheese": "بيتزا جبن", "meat": "بيتزا لحوم", "sea": "البحريات", "mixes": "مكسات", "add": "إضافات البيتزا", "fries": "بطاطس", "crepes": "كريبات", "crepemix": "كريبات مكس", "shawarma": "الشاورما", "kids": "كيدز", "drinks": "مشروبات", "sides": "الصوصات", "secmx2eui9q": "السلطات"}, "branches": [{"name": "فرع قناة السويس", "addr": "شارع قناة السويس - بعد ريماس لاند"}, {"name": "فرع طنطا", "addr": "الإستاد شارع الحياة بجوار حديقة الطفل"}, {"name": "فرع ميت غمر", "addr": "شارع بورسعيد أمام مطبعة السعادة"}, {"name": "فرع السنبلاوين", "addr": "شارع الزراعية بجوار ماك للسجاد"}, {"name": "فرع المنصورة", "addr": "حى الجامعة - بجوار مول الجامعة"}]};
+/* ======================================================================
+   DELIVERY ZONES
+   The real list comes from pizzaalesraa.com's own ordering data: 519 zones
+   across the 5 branches, each with its fee. It is embedded in DATA.zones
+   below as  { branch: "طنطا", zones: [ { name: "...", fee: 35 }, ... ] }
+   and each branch row in DATA.branches names the group it uses (zkey).
+   To change fees, edit that block in this file.
+   ====================================================================== */
+
+/* ======================================================================
+   STUFFED CRUST — priced per pizza size from the menu's ADD section
+   («حشو أطراف — جبنه كيري فقط»: M 35 / L 45). The fee follows the size
+   the customer picked on that pizza and is added to that line only.
+   ====================================================================== */
+var CRUST_FEE = { "M": 35, "L": 45 };
+/* ====================================================================== */
+
+var DATA = {"items": [{"id": "chicken-0", "name": "دجاج", "sec": "chicken", "desc": "قطع الدجاج الطازج مع الفلفل والزيتون", "pizza": true, "vars": [{"label": "M", "price": 155}, {"label": "L", "price": 200}]}, {"id": "chicken-1", "name": "استربس (حار - بارد)", "sec": "chicken", "desc": "صدور دجاج مقرمشة", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 220}]}, {"id": "chicken-2", "name": "تشيكن شيدر", "sec": "chicken", "desc": "دجاج مع صوص الشيدر الطبيعي", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 215}]}, {"id": "chicken-3", "name": "تشيكن باربكيو", "sec": "chicken", "desc": "دجاج مع صوص الباربيكيو", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 215}]}, {"id": "chicken-4", "name": "تشيكن رانش", "sec": "chicken", "desc": "دجاج مع صوص الرانش", "pizza": true, "vars": [{"label": "M", "price": 170}, {"label": "L", "price": 220}]}, {"id": "chicken-5", "name": "شيش طاووق", "sec": "chicken", "desc": "قطع شيش طاووق مع الفلفل والزيتون", "pizza": true, "vars": [{"label": "M", "price": 160}, {"label": "L", "price": 210}]}, {"id": "chicken-6", "name": "مكس دجاج", "sec": "chicken", "desc": "دجاج طازج ودجاج مقرمش", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 210}]}, {"id": "chicken-7", "name": "سوبريم دجاج", "sec": "chicken", "desc": "دجاج وتركي مدخن ومشروم", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 215}]}, {"id": "chicken-8", "name": "فاهيتا دجاج", "sec": "chicken", "desc": "دجاج وبصل وفلفل ومشروم وباربيكيو", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 215}]}, {"id": "cheese-0", "name": "مرجريتا", "sec": "cheese", "desc": "صوص البيتزا مع الجبنة الموتزاريلا مع الزيتون", "pizza": true, "vars": [{"label": "M", "price": 130}, {"label": "L", "price": 170}]}, {"id": "cheese-1", "name": "خضروات", "sec": "cheese", "desc": "فلفل ألوان وشرائح البصل والزيتون", "pizza": true, "vars": [{"label": "M", "price": 135}, {"label": "L", "price": 175}]}, {"id": "cheese-2", "name": "مكس تشيز", "sec": "cheese", "desc": "شيدر وجبن رومي وكيري وموتزاريلا مع الفلفل والزيتون", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 220}]}, {"id": "cheese-3", "name": "مشروم", "sec": "cheese", "desc": "مشروم وفلفل وزيتون", "pizza": true, "vars": [{"label": "M", "price": 140}, {"label": "L", "price": 185}]}, {"id": "meat-0", "name": "هوت دوج", "sec": "meat", "desc": "شرائح هوت دوج", "pizza": true, "vars": [{"label": "M", "price": 150}, {"label": "L", "price": 195}]}, {"id": "meat-1", "name": "سلامي", "sec": "meat", "desc": "شرائح سلامي", "pizza": true, "vars": [{"label": "M", "price": 150}, {"label": "L", "price": 195}]}, {"id": "meat-2", "name": "بسطرمة", "sec": "meat", "desc": "شرائح البسطرمة مع الجبن", "pizza": true, "vars": [{"label": "M", "price": 160}, {"label": "L", "price": 215}]}, {"id": "meat-3", "name": "لحم مفروم", "sec": "meat", "desc": "لحم مفروم وفلفل وزيتون", "pizza": true, "vars": [{"label": "M", "price": 155}, {"label": "L", "price": 200}]}, {"id": "meat-4", "name": "سجق", "sec": "meat", "desc": "سجق متبل ومجهز", "pizza": true, "vars": [{"label": "M", "price": 155}, {"label": "L", "price": 200}]}, {"id": "meat-5", "name": "سجق كيري", "sec": "meat", "desc": "سجق مع الجبنة الكيري والخيار المخلل", "pizza": true, "vars": [{"label": "M", "price": 170}, {"label": "L", "price": 215}]}, {"id": "meat-6", "name": "بسطرمة كيري", "sec": "meat", "desc": "بسطرمة مع الجبنة الكيري", "pizza": true, "vars": [{"label": "M", "price": 170}, {"label": "L", "price": 220}]}, {"id": "meat-7", "name": "سماش برجر", "sec": "meat", "desc": "برجر بقري ومكس جبن وصوص التكساس", "pizza": true, "vars": [{"label": "M", "price": 185}, {"label": "L", "price": 250}]}, {"id": "meat-8", "name": "مكس لحوم", "sec": "meat", "desc": "سجق ومفروم وبسطرمة", "pizza": true, "vars": [{"label": "M", "price": 175}, {"label": "L", "price": 225}]}, {"id": "meat-9", "name": "سوبريم لحوم", "sec": "meat", "desc": "لحم مفروم وهوت دوج وببروني", "pizza": true, "vars": [{"label": "M", "price": 160}, {"label": "L", "price": 210}]}, {"id": "meat-10", "name": "ببروني", "sec": "meat", "desc": "ببروني وموتزريلا", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 220}]}, {"id": "sea-0", "name": "تونة", "sec": "sea", "desc": "تونة مع البصل والفلفل الألوان", "pizza": true, "vars": [{"label": "", "price": 225}]}, {"id": "sea-1", "name": "سي فود", "sec": "sea", "desc": "جمبري وكابوريا", "pizza": true, "vars": [{"label": "M", "price": 235}, {"label": "L", "price": 300}]}, {"id": "sea-2", "name": "سي فود رانش", "sec": "sea", "desc": "جمبري وكابوريا بصوص الرانش", "pizza": true, "vars": [{"label": "M", "price": 245}, {"label": "L", "price": 320}]}, {"id": "mixes-0", "name": "كرانشي (حار - بارد)", "sec": "mixes", "desc": "دجاج مقرمش وهوت دوج", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 220}]}, {"id": "mixes-1", "name": "كرانشي تشيز", "sec": "mixes", "desc": "دجاج مقرمش وهوت دوج وصوص الشيدر", "pizza": true, "vars": [{"label": "M", "price": 175}, {"label": "L", "price": 230}]}, {"id": "mixes-2", "name": "كرانشي تشيلي حار", "sec": "mixes", "desc": "دجاج مقرمش وهوت دوج وصوص التشيلي", "pizza": true, "vars": [{"label": "M", "price": 165}, {"label": "L", "price": 230}]}, {"id": "mixes-3", "name": "بسطرمة تشيكن باربكيو", "sec": "mixes", "desc": "بسطرمة وقطع الفراخ وباربيكيو", "pizza": true, "vars": [{"label": "M", "price": 175}, {"label": "L", "price": 225}]}, {"id": "mixes-4", "name": "دبل استربس", "sec": "mixes", "desc": "طبقتين من البيتزا بينهما قطع استربس و تركي مدخن و جبنه كيري مع قطع بيبروني+بطاطس+صوص شيدر", "pizza": true, "vars": [{"label": "", "price": 220}]}, {"id": "mixes-5", "name": "دبل برجر", "sec": "mixes", "desc": "طبقتين من البيتزا بينهما قطعة برجر و جبنه شيدر وقطع بيف بيكن +بطاطس+صوص تكساس", "pizza": true, "vars": [{"label": "", "price": 280}]}, {"id": "mixes-6", "name": "بيكن تشيكن رانش", "sec": "mixes", "desc": "دجاج وبيف بيكن وصوص الرانش", "pizza": true, "vars": [{"label": "M", "price": 190}, {"label": "L", "price": 260}]}, {"id": "mixes-7", "name": "هاواي", "sec": "mixes", "desc": "دجاج وبيف بيكن وأناناس", "pizza": true, "vars": [{"label": "M", "price": 205}, {"label": "L", "price": 270}]}, {"id": "mixes-8", "name": "هاواي تشيلي", "sec": "mixes", "desc": "استربس حار وبيف بيكن وأناناس وتشيلي", "pizza": true, "vars": [{"label": "M", "price": 210}, {"label": "L", "price": 280}]}, {"id": "mixes-9", "name": "سموكد بيف", "sec": "mixes", "desc": "بيف بيكن مع تركي مدخن وسلامي", "pizza": true, "vars": [{"label": "M", "price": 190}, {"label": "L", "price": 275}]}, {"id": "add-0", "name": "حشو أطراف", "sec": "add", "desc": "جبنه كيري فقط", "pizza": false, "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 45}]}, {"id": "add-1", "name": "موتزاريلا", "sec": "add", "desc": "", "pizza": false, "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 45}]}, {"id": "add-2", "name": "جبنه كيري", "sec": "add", "desc": "", "pizza": false, "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 40}]}, {"id": "add-3", "name": "جبنه رومي", "sec": "add", "desc": "", "pizza": false, "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 40}]}, {"id": "add-4", "name": "سي فود", "sec": "add", "desc": "", "pizza": false, "vars": [{"label": "M", "price": 80}, {"label": "L", "price": 100}]}, {"id": "add-5", "name": "لحوم وفراخ", "sec": "add", "desc": "", "pizza": false, "vars": [{"label": "M", "price": 40}, {"label": "L", "price": 50}]}, {"id": "add-6", "name": "مشروم", "sec": "add", "desc": "", "pizza": false, "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 40}]}, {"id": "add-7", "name": "هالبينو", "sec": "add", "desc": "", "pizza": false, "vars": [{"label": "M", "price": 5}, {"label": "L", "price": 10}]}, {"id": "add-8", "name": "صوصات", "sec": "add", "desc": "تكساس · رانش · باربكيو · تشيلي · شيدر", "pizza": false, "vars": [{"label": "M", "price": 20}, {"label": "L", "price": 25}]}, {"id": "add-9", "name": "اناناس", "sec": "add", "desc": "", "pizza": false, "vars": [{"label": "M", "price": 35}, {"label": "L", "price": 45}]}, {"id": "add-10", "name": "تركي مدخن", "sec": "add", "desc": "", "pizza": false, "vars": [{"label": "M", "price": 45}, {"label": "L", "price": 55}]}, {"id": "fries-0", "name": "بطاطس فارم", "sec": "fries", "desc": "", "pizza": false, "vars": [{"label": "", "price": 35}]}, {"id": "fries-1", "name": "بطاطس كريسبي", "sec": "fries", "desc": "", "pizza": false, "vars": [{"label": "", "price": 45}]}, {"id": "fries-2", "name": "بطاطس شيدر", "sec": "fries", "desc": "", "pizza": false, "vars": [{"label": "", "price": 55}]}, {"id": "fries-3", "name": "بطاطس شيدر هالبينو", "sec": "fries", "desc": "", "pizza": false, "vars": [{"label": "", "price": 60}]}, {"id": "fries-4", "name": "بطاطس تشيكن رانش", "sec": "fries", "desc": "", "pizza": false, "vars": [{"label": "", "price": 95}]}, {"id": "fries-5", "name": "بطاطس تشيكن شيدر", "sec": "fries", "desc": "", "pizza": false, "vars": [{"label": "", "price": 95}]}, {"id": "fries-6", "name": "بطاطس ويدجز", "sec": "fries", "desc": "", "pizza": false, "vars": [{"label": "", "price": 35}]}, {"id": "fries-7", "name": "فاملي فرايز", "sec": "fries", "desc": "متاحه صاله فقط", "pizza": false, "vars": [{"label": "", "price": 75}]}, {"id": "fries-8", "name": "تشيكن وينجز حار او بارد", "sec": "fries", "desc": "متاحه صاله فقط", "pizza": false, "vars": [{"label": "", "price": 65}]}, {"id": "crepes-0", "name": "كريب بطاطس", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 80}, {"label": "رول", "price": 90}]}, {"id": "crepes-1", "name": "مكس تشيز", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 100}, {"label": "رول", "price": 130}]}, {"id": "crepes-2", "name": "هوت دوج", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 100}, {"label": "رول", "price": 125}]}, {"id": "crepes-3", "name": "كفته", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 105}, {"label": "رول", "price": 135}]}, {"id": "crepes-4", "name": "برجر لحم", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 110}, {"label": "رول", "price": 135}]}, {"id": "crepes-5", "name": "مكس لحوم", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 115}, {"label": "رول", "price": 150}]}, {"id": "crepes-6", "name": "شاورما دجاج", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 115}, {"label": "رول", "price": 135}]}, {"id": "crepes-7", "name": "استربس (حار - بارد)", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 120}, {"label": "رول", "price": 145}]}, {"id": "crepes-8", "name": "كوردن بلو", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 105}, {"label": "رول", "price": 135}]}, {"id": "crepes-9", "name": "فاهيتا دجاج", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 115}, {"label": "رول", "price": 145}]}, {"id": "crepes-10", "name": "سوبر كرانشي (حار - بارد)", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 125}, {"label": "رول", "price": 150}]}, {"id": "crepes-11", "name": "زنجر (حار - بارد)", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 125}, {"label": "رول", "price": 150}]}, {"id": "crepes-12", "name": "مكس دجاج", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 130}, {"label": "رول", "price": 160}]}, {"id": "crepes-13", "name": "سي فوود", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 180}, {"label": "رول", "price": 255}]}, {"id": "crepes-14", "name": "كريب شيش طاوق", "sec": "crepes", "desc": "", "pizza": false, "vars": [{"label": "عادي", "price": 105}, {"label": "رول", "price": 135}]}, {"id": "crepemix-0", "name": "كرانشي تشيلي حار", "sec": "crepemix", "desc": "", "pizza": false, "vars": [{"label": "مثلث", "price": 130}]}, {"id": "crepemix-1", "name": "زنجر تشيلي حار", "sec": "crepemix", "desc": "", "pizza": false, "vars": [{"label": "مثلث", "price": 135}]}, {"id": "crepemix-2", "name": "سويت تشيلي حار", "sec": "crepemix", "desc": "", "pizza": false, "vars": [{"label": "مثلث", "price": 130}]}, {"id": "crepemix-3", "name": "مكس تشيكن رانش", "sec": "crepemix", "desc": "", "pizza": false, "vars": [{"label": "مثلث", "price": 140}]}, {"id": "crepemix-4", "name": "الاسراء", "sec": "crepemix", "desc": "", "pizza": false, "vars": [{"label": "مثلث", "price": 140}]}, {"id": "shawarma-0", "name": "ساندوتش سوري دجاج", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 95}]}, {"id": "shawarma-1", "name": "ساندوتش بطاطس تشيز", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 55}]}, {"id": "shawarma-2", "name": "ساندوتش كفته تشيز", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 100}]}, {"id": "shawarma-3", "name": "ساندوتش استربس تشيز (حار - بارد)", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 115}]}, {"id": "shawarma-4", "name": "فتة شاورما دجاج", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 125}]}, {"id": "shawarma-5", "name": "وجبة عربي دجاج", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 130}]}, {"id": "shawarma-6", "name": "ربع كيلو شاورما", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 190}]}, {"id": "shawarma-7", "name": "نص كيلو شاورما", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 350}]}, {"id": "shawarma-8", "name": "وجبة رز وشاورما", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 135}]}, {"id": "shawarma-9", "name": "وجبة ثري ميلز", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 175}]}, {"id": "shawarma-10", "name": "وجبة ريزو بصوص تشيلي حار", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 140}]}, {"id": "shawarma-11", "name": "طبق رز بسمتي", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 45}]}, {"id": "shawarma-12", "name": "التوميه", "sec": "shawarma", "desc": "", "pizza": false, "vars": [{"label": "", "price": 20}]}, {"id": "kids-0", "name": "استربس", "sec": "kids", "desc": "4 اسلايز مع عصير ولعبة اطفال", "pizza": false, "vars": [{"label": "", "price": 75}]}, {"id": "kids-1", "name": "دجاج", "sec": "kids", "desc": "4 اسلايز مع عصير ولعبة اطفال", "pizza": false, "vars": [{"label": "", "price": 75}]}, {"id": "kids-2", "name": "فور تشيز", "sec": "kids", "desc": "4 اسلايز مع عصير ولعبة اطفال", "pizza": false, "vars": [{"label": "", "price": 75}]}, {"id": "kids-3", "name": "مرجريتا", "sec": "kids", "desc": "صوص طماطم مع الجبنة الموتزريلا مع عصير ولعبة اطفال", "pizza": false, "vars": [{"label": "", "price": 60}]}, {"id": "drinks-0", "name": "في كولا", "sec": "drinks", "desc": "", "pizza": false, "vars": [{"label": "", "price": 25}]}, {"id": "drinks-1", "name": "بيج كولا", "sec": "drinks", "desc": "360mml", "pizza": false, "vars": [{"label": "", "price": 20}]}, {"id": "drinks-2", "name": "مياه", "sec": "drinks", "desc": "صغيره", "pizza": false, "vars": [{"label": "", "price": 10}]}, {"id": "drinks-3", "name": "عصير جهينه", "sec": "drinks", "desc": "", "pizza": false, "vars": [{"label": "", "price": 20}]}, {"id": "drinks-4", "name": "بيج كولا لتر وربع", "sec": "drinks", "desc": "", "pizza": false, "vars": [{"label": "", "price": 40}]}, {"id": "sides-0", "name": "علبة شيدر", "sec": "sides", "desc": "", "pizza": false, "vars": [{"label": "", "price": 45}]}, {"id": "sides-1", "name": "علبة رانش", "sec": "sides", "desc": "", "pizza": false, "vars": [{"label": "", "price": 45}]}, {"id": "sides-2", "name": "علبة باربكيو", "sec": "sides", "desc": "", "pizza": false, "vars": [{"label": "", "price": 40}]}, {"id": "sides-3", "name": "علبة تكساس", "sec": "sides", "desc": "", "pizza": false, "vars": [{"label": "", "price": 40}]}, {"id": "sides-4", "name": "علبة تشيلي حار", "sec": "sides", "desc": "", "pizza": false, "vars": [{"label": "", "price": 45}]}, {"id": "sides-5", "name": "بوكس الصوصات", "sec": "sides", "desc": "", "pizza": false, "vars": [{"label": "", "price": 120}]}, {"id": "secmx2eui9q-0", "name": "كلوسلو", "sec": "secmx2eui9q", "desc": "", "pizza": false, "vars": [{"label": "", "price": 40}]}, {"id": "secmx2eui9q-1", "name": "بينز سلاط", "sec": "secmx2eui9q", "desc": "", "pizza": false, "vars": [{"label": "", "price": 40}]}, {"id": "secmx2eui9q-2", "name": "الاروس سلاط", "sec": "secmx2eui9q", "desc": "", "pizza": false, "vars": [{"label": "", "price": 40}]}, {"id": "secmx2eui9q-3", "name": "بترود سلاط بنجر", "sec": "secmx2eui9q", "desc": "", "pizza": false, "vars": [{"label": "", "price": 40}]}, {"id": "secmx2eui9q-4", "name": "بطاطس مايونيز", "sec": "secmx2eui9q", "desc": "", "pizza": false, "vars": [{"label": "", "price": 25}]}, {"id": "secmx2eui9q-5", "name": "زبادي سلاط", "sec": "secmx2eui9q", "desc": "", "pizza": false, "vars": [{"label": "", "price": 25}]}, {"id": "secmx2eui9q-6", "name": "مخلل", "sec": "secmx2eui9q", "desc": "", "pizza": false, "vars": [{"label": "", "price": 10}]}, {"id": "secmx2eui9q-7", "name": "بوكس السلاطات", "sec": "secmx2eui9q", "desc": "", "pizza": false, "vars": [{"label": "", "price": 99}]}], "sections": {"chicken": "بيتزا دجاج", "cheese": "بيتزا جبن", "meat": "بيتزا لحوم", "sea": "البحريات", "mixes": "مكسات", "add": "إضافات البيتزا", "fries": "بطاطس", "crepes": "كريبات", "crepemix": "كريبات مكس", "shawarma": "الشاورما", "kids": "كيدز", "drinks": "مشروبات", "sides": "الصوصات", "secmx2eui9q": "السلطات"}, "branches": [{"name": "فرع قناة السويس", "addr": "شارع قناة السويس - بعد ريماس لاند", "zkey": "المنصورة قناة السويس"}, {"name": "فرع طنطا", "addr": "الإستاد شارع الحياة بجوار حديقة الطفل", "zkey": "طنطا"}, {"name": "فرع ميت غمر", "addr": "شارع بورسعيد أمام مطبعة السعادة", "zkey": "ميت غمر"}, {"name": "فرع السنبلاوين", "addr": "شارع الزراعية بجوار ماك للسجاد", "zkey": "السنبلاوين"}, {"name": "فرع المنصورة", "addr": "حى الجامعة - بجوار مول الجامعة", "zkey": "المنصورة حي الجامعة"}], "zones": [{"branch": "ميت غمر", "zones": [{"name": "بورسعيد", "fee": 20}, {"name": "المحطه", "fee": 20}, {"name": "شارع الجيش", "fee": 20}, {"name": "26 يوليو", "fee": 20}, {"name": "دقادوس", "fee": 20}, {"name": "شارع التجارة", "fee": 20}, {"name": "وش البلد", "fee": 20}, {"name": "شارع صادق", "fee": 20}, {"name": "شارع حسنى", "fee": 20}, {"name": "ارض السايس", "fee": 20}, {"name": "الصنايع المعماريه", "fee": 20}, {"name": "عزبه بركات", "fee": 20}, {"name": "مجلس المدينه", "fee": 20}, {"name": "النويهى", "fee": 20}, {"name": "البر التاني", "fee": 25}, {"name": "فاطمه الزهراء", "fee": 20}, {"name": "عمر افندى", "fee": 20}, {"name": "شارع الخزان", "fee": 20}, {"name": "مصنع الغزل", "fee": 20}, {"name": "قبل سوق الجمله", "fee": 20}, {"name": "قبل برج عابدين", "fee": 20}, {"name": "شارع الحريه", "fee": 20}, {"name": "امن الدولة ميت غمر", "fee": 20}, {"name": "شارع ابوسنه", "fee": 20}, {"name": "شارع سليكت", "fee": 20}, {"name": "ملعب الكابيتانو", "fee": 20}, {"name": "موقف المنصورة", "fee": 20}, {"name": "بنزينه الشريف", "fee": 30}, {"name": "قاعه فيرجينيا", "fee": 20}, {"name": "موقف العاشر", "fee": 20}, {"name": "الصوامع", "fee": 20}, {"name": "العرشه", "fee": 20}, {"name": "شارع المحطه", "fee": 20}, {"name": "المقدام", "fee": 75}, {"name": "حارة اليهود", "fee": 20}, {"name": "مستشفى كليوبترا", "fee": 20}, {"name": "مستشفى ميت غمر", "fee": 20}, {"name": "المرور", "fee": 20}, {"name": "الجوزات", "fee": 20}, {"name": "حديقه احمد عرابى", "fee": 20}, {"name": "مستشفى الكلى", "fee": 20}, {"name": "شركه الاتوبيس", "fee": 20}, {"name": "شارع السرفيس", "fee": 20}, {"name": "ارض النت", "fee": 20}, {"name": "التأمين الصحى", "fee": 20}, {"name": "نادى ميت غمر", "fee": 20}, {"name": "صيدليه مجدى الجوهرى", "fee": 20}, {"name": "اول الحاجبى", "fee": 20}, {"name": "حديقه المنتزة", "fee": 20}, {"name": "شركه الامن", "fee": 25}, {"name": "مسجد بدر", "fee": 20}, {"name": "كنيسه دقادوس", "fee": 20}, {"name": "الكابتن دقادوس", "fee": 20}, {"name": "الشعراوى دقادوس", "fee": 20}, {"name": "مصنع الصفيح دقادوس", "fee": 20}, {"name": "رنين", "fee": 20}, {"name": "كافيه ركنه", "fee": 20}, {"name": "شارع الأسمر", "fee": 20}, {"name": "كنيسه ميت غمر", "fee": 20}, {"name": "مسجد الغمرى", "fee": 20}, {"name": "موقف القاهرة", "fee": 20}, {"name": "محكمه ميت غمر", "fee": 20}, {"name": "محكمه الاسرة", "fee": 20}, {"name": "شارع المعاهدة", "fee": 20}, {"name": "التربيه النوعيه", "fee": 20}, {"name": "جسر النيل", "fee": 20}, {"name": "شركه المياة", "fee": 20}, {"name": "قاعه كرستاله", "fee": 20}, {"name": "البر التانى بعد المكاوى", "fee": 30}, {"name": "عزبة بدر", "fee": 30}, {"name": "مصنع صرموح", "fee": 30}, {"name": "القسم الجديد", "fee": 30}, {"name": "مصنع المرشدى", "fee": 30}, {"name": "الجمعيه الزراعيه", "fee": 30}, {"name": "السلخانه", "fee": 30}, {"name": "قاعه القصر", "fee": 30}, {"name": "الجزيرة شبكه الكهرباء", "fee": 25}, {"name": "قهوة المصراويه", "fee": 25}, {"name": "المدرسه اليابانيه", "fee": 25}, {"name": "ملعب أبو النيل", "fee": 30}, {"name": "مدافن المسلمين", "fee": 25}, {"name": "منشار الخشب", "fee": 30}, {"name": "قاعه ميراج", "fee": 30}, {"name": "مدافن الحاجبى", "fee": 35}, {"name": "مدرسه الحاجبى", "fee": 35}, {"name": "الصوفى", "fee": 35}, {"name": "قاعه جراند هول", "fee": 30}, {"name": "عزبه شاهين", "fee": 30}, {"name": "نادى الوليد", "fee": 35}, {"name": "قاعه الماسه", "fee": 35}, {"name": "عزبة هلال", "fee": 35}, {"name": "ميت محسن", "fee": 35}, {"name": "كوبرى الحاجبى التانى", "fee": 30}, {"name": "الكمنورى القديم", "fee": 35}, {"name": "أبو نبهان", "fee": 40}, {"name": "كفر الشراقوة", "fee": 40}, {"name": "قاعه ريفيرا", "fee": 35}, {"name": "بشالوش", "fee": 40}, {"name": "كوم النور", "fee": 45}, {"name": "ميت ناجى", "fee": 45}, {"name": "كفر سرنجا", "fee": 50}, {"name": "بشلا", "fee": 50}, {"name": "سنتماى", "fee": 45}, {"name": "زفتى", "fee": 40}, {"name": "الكمنورى الجديد", "fee": 40}, {"name": "مدخل اول دنديط", "fee": 50}, {"name": "مدخل تانى دنديط", "fee": 55}, {"name": "مدخل تالت دنديط", "fee": 60}, {"name": "دهتورة", "fee": 50}, {"name": "كوم النور كوبرى ام حسن", "fee": 50}, {"name": "وليله", "fee": 65}, {"name": "المعصرة", "fee": 60}, {"name": "سندبسط", "fee": 55}, {"name": "كفر النعمان", "fee": 55}, {"name": "كفر بهيدة", "fee": 60}, {"name": "سرنجا", "fee": 60}, {"name": "سنبو مقام", "fee": 55}, {"name": "مسجد وصيف", "fee": 85}, {"name": "تفهنا الاشراف", "fee": 70}, {"name": "صهرجت الكبري", "fee": 65}, {"name": "دماص", "fee": 100}, {"name": "شونه القطن", "fee": 20}, {"name": "نهطاي", "fee": 75}, {"name": "ميت العز", "fee": 80}, {"name": "كفر النعيم", "fee": 40}, {"name": "شارع المعهد الديني فرع ميت غمر", "fee": 20}, {"name": "كفر الوزير", "fee": 60}]}, {"branch": "طنطا", "zones": [{"name": "مستشفى ام القرى", "fee": 25}, {"name": "الاستاد", "fee": 25}, {"name": "محمد جابر", "fee": 25}, {"name": "مستشفي رسالان", "fee": 25}, {"name": "الهنا", "fee": 25}, {"name": "مستشفى ابوفرحة", "fee": 25}, {"name": "ابن سينا", "fee": 25}, {"name": "البندارى", "fee": 25}, {"name": "شارع الحياة", "fee": 25}, {"name": "توفيق غرابه", "fee": 35}, {"name": "مدرسه الزراعه طنطا", "fee": 25}, {"name": "كورنيش الاستاد", "fee": 25}, {"name": "شارع إبراهيم الخليل", "fee": 25}, {"name": "شارع عبدالرؤوف رمضان", "fee": 25}, {"name": "حمزة بن عبدالمطلب", "fee": 25}, {"name": "قحافة", "fee": 35}, {"name": "عمر بن عبدالعزيز", "fee": 35}, {"name": "السيد عبد الحافظ", "fee": 35}, {"name": "شارع الجيش طنطا", "fee": 35}, {"name": "مستشفى السلام", "fee": 35}, {"name": "شارع خرسيت", "fee": 40}, {"name": "مستشفى الجامعة", "fee": 35}, {"name": "القذافى", "fee": 35}, {"name": "حسين عزو", "fee": 25}, {"name": "محمد حلمى غرابه", "fee": 30}, {"name": "اول شوبر من السريع", "fee": 35}, {"name": "المقاولون العرب", "fee": 35}, {"name": "شارع السلام", "fee": 35}, {"name": "جامع الجندى", "fee": 35}, {"name": "المطاحن", "fee": 30}, {"name": "اول شوبر عند مكنة المياه", "fee": 35}, {"name": "كوبرى المعرض", "fee": 30}, {"name": "بطرس", "fee": 40}, {"name": "الفاتح", "fee": 40}, {"name": "على بك", "fee": 35}, {"name": "بعد معرض الجمله", "fee": 35}, {"name": "توت عنخ امون", "fee": 40}, {"name": "المأسورة", "fee": 35}, {"name": "طريق شوبر", "fee": 35}, {"name": "طه الحكيم", "fee": 40}, {"name": "ميدان الساعه", "fee": 40}, {"name": "النحاس", "fee": 40}, {"name": "شارع النادى", "fee": 35}, {"name": "شارع البرصه", "fee": 35}, {"name": "دوران الاشرف", "fee": 35}, {"name": "ابن الفارض", "fee": 40}, {"name": "عثمان بن عفان", "fee": 35}, {"name": "شارع ابن سينا", "fee": 35}, {"name": "شارع النور", "fee": 35}, {"name": "شارع ابوبكر", "fee": 35}, {"name": "شارع سليمان", "fee": 35}, {"name": "قسم تانى", "fee": 40}, {"name": "الفاتح لحدعلى مبارك", "fee": 35}, {"name": "سبرباى", "fee": 45}, {"name": "كفر عصام", "fee": 35}, {"name": "حسن رضوان", "fee": 40}, {"name": "السلطان مراد مع أي تقاطع", "fee": 35}, {"name": "القرشي", "fee": 40}, {"name": "ثروت القديم", "fee": 35}, {"name": "شارع رشدى", "fee": 35}, {"name": "ناجى الصيفى", "fee": 35}, {"name": "شارع سعيد", "fee": 35}, {"name": "حسان ابن ثابت", "fee": 35}, {"name": "شارع امرؤ القيس", "fee": 35}, {"name": "مصطفى ماهر", "fee": 35}, {"name": "نادى المعلمين", "fee": 35}, {"name": "شارع الامبابى", "fee": 40}, {"name": "المديريه", "fee": 35}, {"name": "أبراج الرياض", "fee": 35}, {"name": "محمد عبدة", "fee": 35}, {"name": "شارع عبداللطيف", "fee": 40}, {"name": "المرشحه", "fee": 35}, {"name": "معمر القذافى", "fee": 35}, {"name": "على مبارك", "fee": 35}, {"name": "سوق الجملة طنطا", "fee": 40}, {"name": "سوق الجبان", "fee": 35}, {"name": "نادى طنطا", "fee": 35}, {"name": "توسكانينى", "fee": 35}, {"name": "رشدى", "fee": 35}, {"name": "سعيد", "fee": 35}, {"name": "ميدان البدراويشىzoone المتوكل", "fee": 40}, {"name": "المدارس", "fee": 35}, {"name": "سيف الدوله", "fee": 35}, {"name": "هارون الرشيد", "fee": 35}, {"name": "محمد طلبه", "fee": 35}, {"name": "حسن كامل", "fee": 35}, {"name": "شوقى", "fee": 40}, {"name": "خلف المقاولون العرب", "fee": 35}, {"name": "المتوكل", "fee": 35}, {"name": "المماليك بعد كوبرى قحاف", "fee": 35}, {"name": "الفاتح من البحر", "fee": 40}, {"name": "الأمين", "fee": 35}, {"name": "سعد الدين", "fee": 35}, {"name": "النجاشي", "fee": 35}, {"name": "عبدالحليم", "fee": 35}, {"name": "هدايه", "fee": 35}, {"name": "الويشي", "fee": 35}, {"name": "حي الشجرة", "fee": 35}, {"name": "أنور", "fee": 35}, {"name": "طارق ابن زياد", "fee": 35}, {"name": "الناصر", "fee": 35}, {"name": "سلامه", "fee": 35}, {"name": "عوريبي", "fee": 35}, {"name": "المأمون", "fee": 35}, {"name": "محمد القصراوى", "fee": 35}, {"name": "كورنيش الاشرف", "fee": 35}, {"name": "مبنى الاذاعه من السريع", "fee": 35}, {"name": "عثمان محمد", "fee": 35}, {"name": "شارع معاويه", "fee": 35}, {"name": "شارع صبرى", "fee": 35}, {"name": "يوسف الصديق", "fee": 35}, {"name": "سيد غزال", "fee": 35}, {"name": "ابن تيميه", "fee": 35}, {"name": "المعتصم", "fee": 35}, {"name": "ترعه صنارة", "fee": 40}, {"name": "كورنيش المرشحه", "fee": 40}, {"name": "فتح الله الخطيب", "fee": 35}, {"name": "لقمان الحكيم", "fee": 35}, {"name": "ابن مالك", "fee": 35}, {"name": "المعرض", "fee": 35}, {"name": "حسن حسيب", "fee": 35}, {"name": "المتحف", "fee": 35}, {"name": "ترعه الشاتي", "fee": 45}, {"name": "السلطان مراد", "fee": 35}, {"name": "سيجر", "fee": 40}, {"name": "الحلو", "fee": 35}, {"name": "الشاتي", "fee": 45}, {"name": "سكه المحله", "fee": 45}, {"name": "مزلقان الجميل", "fee": 40}, {"name": "كورنيش بلازا", "fee": 45}, {"name": "محمد جعيصه", "fee": 40}, {"name": "الغفران", "fee": 40}, {"name": "شارع إبراهيم سلام", "fee": 40}, {"name": "مصنع الكاوتش", "fee": 40}, {"name": "كوبرى الخادم", "fee": 40}, {"name": "مصطفى كامل", "fee": 40}, {"name": "حافظ وهبه", "fee": 40}, {"name": "الجلاء", "fee": 45}, {"name": "الحدادين", "fee": 45}, {"name": "مسجد سيدى مرزوق", "fee": 40}, {"name": "بعد حسن رضوان", "fee": 40}, {"name": "25 كوكاكولا", "fee": 40}, {"name": "شارع نور الايمان", "fee": 40}, {"name": "ميدان اسكندريه", "fee": 40}, {"name": "نايف عماد", "fee": 45}, {"name": "نجف الجامعه", "fee": 40}, {"name": "طنطا إسكان", "fee": 40}, {"name": "السيدة خديجه", "fee": 40}, {"name": "اول نايف", "fee": 40}, {"name": "حلقه السمك", "fee": 40}, {"name": "السلخانة", "fee": 40}, {"name": "ضحضيرة", "fee": 40}, {"name": "محمد عطيه", "fee": 45}, {"name": "صدومه", "fee": 40}, {"name": "أبو الهول", "fee": 40}, {"name": "رياض باشا", "fee": 40}, {"name": "نادى ماتريكس", "fee": 45}, {"name": "جرجس", "fee": 40}, {"name": "ميدان ستوته", "fee": 45}, {"name": "كوبرى فاروق", "fee": 45}, {"name": "عوارة", "fee": 40}, {"name": "خرسيت", "fee": 40}, {"name": "الترعه العريضه", "fee": 50}, {"name": "المنحر", "fee": 45}, {"name": "مول طنطا", "fee": 50}, {"name": "منطقه التجنيد", "fee": 45}, {"name": "القشطى", "fee": 45}, {"name": "شارع صدومه", "fee": 40}, {"name": "الجامبيه", "fee": 45}, {"name": "الموقف القديم", "fee": 45}, {"name": "شارع مكه", "fee": 45}, {"name": "الحكمه", "fee": 45}, {"name": "احمد عرابى", "fee": 45}, {"name": "شارع المعهد الديني فرع طنطا", "fee": 45}, {"name": "كوبرى نايف", "fee": 45}, {"name": "مساكن الشباب", "fee": 45}, {"name": "السلخانه القديمه", "fee": 40}, {"name": "بعد مساكن الشباب", "fee": 50}, {"name": "مساكن الظباط", "fee": 50}, {"name": "محله مرحوم", "fee": 60}, {"name": "مرور سالم", "fee": 50}, {"name": "كراك الله", "fee": 50}, {"name": "قريه وادى النخل", "fee": 55}, {"name": "حى النزهه", "fee": 55}, {"name": "منشيه الأوقاف", "fee": 55}, {"name": "وادى النخيل", "fee": 55}, {"name": "قريه نايف على السريع", "fee": 60}, {"name": "كارفور", "fee": 60}, {"name": "مدرسه فيوتشر", "fee": 60}, {"name": "شوبر البلد", "fee": 80}, {"name": "ميت السودان", "fee": 70}, {"name": "فيشا سليم", "fee": 80}, {"name": "مستشفى العياش", "fee": 25}, {"name": "مدرسه الزراعة", "fee": 25}, {"name": "المماليك", "fee": 35}, {"name": "ميت حبيش البحريه", "fee": 60}, {"name": "شبرا النمله", "fee": 90}, {"name": "الصاغه فرع طنطا", "fee": 45}, {"name": "العجيزى", "fee": 45}, {"name": "شارع البحر طنطا", "fee": 40}, {"name": "عزبه عبد الملك البحريه", "fee": 85}, {"name": "مصنع العياشي طريق محلة منوف", "fee": 35}, {"name": "الملاحه", "fee": 50}, {"name": "المحطه فرع طنطا", "fee": 40}, {"name": "الملاحات", "fee": 50}, {"name": "محلة منوف", "fee": 90}, {"name": "الرجدية", "fee": 80}]}, {"branch": "السنبلاوين", "zones": [{"name": "طريق الزقازيق", "fee": 20}, {"name": "طريق ميت غمر", "fee": 20}, {"name": "مزلقان البستان", "fee": 20}, {"name": "الطيارة", "fee": 20}, {"name": "حمام السباحه على طريق المنصورة", "fee": 20}, {"name": "كوبرى عزبه صقر", "fee": 20}, {"name": "ارض الجمال", "fee": 20}, {"name": "الغرباوى", "fee": 20}, {"name": "ملتاز", "fee": 20}, {"name": "كافيه افندينا", "fee": 20}, {"name": "الميكنه الزراعيه", "fee": 20}, {"name": "منشيه السادات", "fee": 20}, {"name": "طريق نوب", "fee": 20}, {"name": "الشارع الكبير", "fee": 20}, {"name": "مسجد الأوقاف", "fee": 20}, {"name": "مستشفى العام", "fee": 20}, {"name": "مدرسه الصنايع", "fee": 20}, {"name": "المشايه", "fee": 20}, {"name": "بن بهاء", "fee": 20}, {"name": "المعداوى", "fee": 20}, {"name": "الحوال", "fee": 20}, {"name": "ارض مدين", "fee": 20}, {"name": "الساحه الشعبيه فرع السنبلاوين", "fee": 20}, {"name": "النخل", "fee": 20}, {"name": "مطعم ابن حميدو", "fee": 20}, {"name": "الترعه المردومه", "fee": 20}, {"name": "شارع صبحى عبد الغنى", "fee": 20}, {"name": "شارع الزراعيه", "fee": 20}, {"name": "حي أبو فندى", "fee": 20}, {"name": "سنترال موجه", "fee": 20}, {"name": "شارع عبدالله حسن", "fee": 20}, {"name": "مساكن عزبة صقر", "fee": 20}, {"name": "البستان", "fee": 20}, {"name": "السوعه", "fee": 20}, {"name": "شارع ايمن ابوغالى", "fee": 20}, {"name": "ورشه الالمنيوم", "fee": 20}, {"name": "النساجون الشرقيون", "fee": 20}, {"name": "النزهه", "fee": 20}, {"name": "البرجاس", "fee": 20}, {"name": "حي النزهه", "fee": 20}, {"name": "القنطرة", "fee": 20}, {"name": "مجلس المدينة", "fee": 20}, {"name": "مصنع الأصيل", "fee": 20}, {"name": "شارع المستشار", "fee": 20}, {"name": "الإدارة التعليميه", "fee": 20}, {"name": "فيلا رعب", "fee": 20}, {"name": "شارع المحنكر", "fee": 20}, {"name": "مقر احمد العوضى", "fee": 20}, {"name": "ورشه البندارى", "fee": 20}, {"name": "قصر الثقافه", "fee": 20}, {"name": "كافيه السروى", "fee": 20}, {"name": "شارع على جوهرة", "fee": 20}, {"name": "المنشيه الجديدة", "fee": 20}, {"name": "تمثال ام كلثوم", "fee": 20}, {"name": "أبو لبن", "fee": 40}, {"name": "عزبه الحمرا", "fee": 40}, {"name": "مدرسه الزراعه", "fee": 30}, {"name": "بدوى", "fee": 35}, {"name": "بدنده", "fee": 35}, {"name": "منشيه زيدان", "fee": 30}, {"name": "حي الزهور", "fee": 40}, {"name": "مصنع الغرباوى", "fee": 35}, {"name": "عزبه امينه", "fee": 35}, {"name": "الحمرا", "fee": 40}, {"name": "الشناوى", "fee": 45}, {"name": "عزبة فهمى", "fee": 45}, {"name": "العزب", "fee": 50}, {"name": "ديوى", "fee": 55}, {"name": "منشيه جبران", "fee": 55}, {"name": "طرانيش", "fee": 60}, {"name": "طماى الزهايرة", "fee": 60}, {"name": "نوب طريف", "fee": 50}, {"name": "عزبه شعبان", "fee": 60}, {"name": "بشمس", "fee": 55}, {"name": "شبرا قباله", "fee": 60}, {"name": "ديوى الوسطى", "fee": 50}, {"name": "الشرفه", "fee": 60}, {"name": "طنبارة", "fee": 60}, {"name": "الحصاينه", "fee": 60}, {"name": "برج نور العرب", "fee": 65}, {"name": "كفر يوسف", "fee": 85}, {"name": "برقين", "fee": 65}, {"name": "الزهايرة", "fee": 65}, {"name": "الروضة", "fee": 65}, {"name": "بني سالم", "fee": 70}, {"name": "الزريقى", "fee": 75}, {"name": "القاسمى", "fee": 75}, {"name": "أبو شلوبه", "fee": 80}, {"name": "المنيا", "fee": 75}, {"name": "الشعالة", "fee": 85}, {"name": "ميت غريطه", "fee": 70}, {"name": "الجلايله", "fee": 70}, {"name": "البقليه", "fee": 80}, {"name": "أبو الصير", "fee": 95}, {"name": "العزاوى", "fee": 85}, {"name": "البلامون", "fee": 85}, {"name": "شبرا سندى", "fee": 85}, {"name": "كفر الروك", "fee": 85}, {"name": "التمد", "fee": 100}, {"name": "ميت غراب", "fee": 85}, {"name": "شبراهور", "fee": 85}, {"name": "كفر عزام", "fee": 90}, {"name": "كفر قنصوة", "fee": 85}, {"name": "طنبول الكبري", "fee": 95}, {"name": "طنبول السلام", "fee": 85}, {"name": "كفر غنام", "fee": 95}, {"name": "منشيه صبرى", "fee": 95}, {"name": "طنبول الكبرى", "fee": 95}, {"name": "المخزن", "fee": 100}, {"name": "الرمزيه", "fee": 90}, {"name": "الارمان", "fee": 95}, {"name": "تمى مدينه", "fee": 115}, {"name": "قرقيرة", "fee": 115}, {"name": "برهمتوش", "fee": 115}, {"name": "طهوى", "fee": 115}, {"name": "المتوة", "fee": 115}, {"name": "المقاطعه", "fee": 105}, {"name": "أبو داوود السباخ", "fee": 115}, {"name": "أبو داوود العنب", "fee": 130}, {"name": "قريه الربع", "fee": 125}, {"name": "ارض عبد الجليل", "fee": 20}, {"name": "الحصاينة", "fee": 40}, {"name": "قريه سعد الدين سنبلاوين", "fee": 80}, {"name": "طوخ الاقلام", "fee": 50}]}, {"branch": "المنصورة حي الجامعة", "zones": [{"name": "الجامعه", "fee": 30}, {"name": "احمد ماهر", "fee": 35}, {"name": "ساميه جمل", "fee": 35}, {"name": "الترعه", "fee": 40}, {"name": "المشايه", "fee": 30}, {"name": "النخله", "fee": 30}, {"name": "الجلاء", "fee": 30}, {"name": "المطافي", "fee": 35}, {"name": "عبد السلام عارف", "fee": 35}, {"name": "الاستاد", "fee": 35}, {"name": "الجيش", "fee": 35}, {"name": "جيهان", "fee": 30}, {"name": "الجمهوريه", "fee": 35}, {"name": "نادي العمال", "fee": 30}, {"name": "مدينه الزهراء", "fee": 35}, {"name": "مدينه السلام", "fee": 35}, {"name": "مدينه الفردوس", "fee": 35}, {"name": "مدينه مبارك", "fee": 35}, {"name": "مستشفي الصدر", "fee": 30}, {"name": "تقسيم بهاء", "fee": 30}]}, {"branch": "المنصورة قناة السويس", "zones": [{"name": "مستشفي الجلدية", "fee": 30}, {"name": "البطايق المستعجلة", "fee": 30}, {"name": "عزبة الشال", "fee": 30}, {"name": "مدرسة الملك الكامل", "fee": 30}, {"name": "مدرسة ابو النجا", "fee": 30}, {"name": "مدرسة جزيرة الورد", "fee": 30}, {"name": "شارع الجرن من قناة السويس", "fee": 30}, {"name": "طلخا نقابة الصيادلة", "fee": 40}, {"name": "طلخا", "fee": 40}, {"name": "شارع البحر الاعظم", "fee": 40}, {"name": "محكمة طلخا", "fee": 40}, {"name": "الفورسيزون", "fee": 40}, {"name": "قاعة كيوبيد", "fee": 40}, {"name": "قاعة كابيتال", "fee": 40}, {"name": "حي شرق", "fee": 30}, {"name": "المحافظة", "fee": 30}, {"name": "توريل القديمة", "fee": 30}, {"name": "المحكمة الكبري", "fee": 30}, {"name": "شارع الكهرباء", "fee": 30}, {"name": "شارع الشونة تعليم السواقة", "fee": 30}, {"name": "شارع كافيه سلطانة", "fee": 30}, {"name": "شارع الجيش", "fee": 30}, {"name": "قناة السويس", "fee": 30}, {"name": "سعد زغلول توريل", "fee": 30}, {"name": "توريل الجديدة", "fee": 30}, {"name": "الدراسات", "fee": 30}, {"name": "الهدي والنور", "fee": 30}, {"name": "شارع عبده معروف", "fee": 30}, {"name": "شارع كفر البدماص", "fee": 30}, {"name": "مساكن المنيا", "fee": 30}, {"name": "قسم تاني", "fee": 30}, {"name": "الاتوبيس الجديد", "fee": 30}, {"name": "المختلط", "fee": 30}, {"name": "المحطة", "fee": 30}, {"name": "ميدان الهابي لاند", "fee": 30}, {"name": "عزبة الحلواني", "fee": 30}, {"name": "عزبة الجمال", "fee": 30}, {"name": "شارع السكة الحديد", "fee": 30}, {"name": "سندوب", "fee": 40}, {"name": "جديلة", "fee": 40}, {"name": "قلونجيل", "fee": 30}]}]};
 var CUR = "ج.م";
-var KEY = "esraa_order_v1";
+var KEY = "esraa_order_v2";
 var byId = {};
 DATA.items.forEach(function(it){ byId[it.id] = it; });
 
-var cart = {lines: [], branch: "", mode: "", address: ""};
+var cart = {lines: [], name: "", phone1: "", phone2: "", branch: "", mode: "", address: "", zone: ""};
 try{
   var saved = JSON.parse(localStorage.getItem(KEY) || "null");
   if(saved && saved.lines) cart = saved;
@@ -636,12 +714,19 @@ document.body.appendChild(toast);
 var tt;
 function say(msg){
   toast.textContent = msg; toast.classList.add('on');
-  clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('on'); }, 1700);
+  clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
 }
 
 /* ---------- cart maths ---------- */
 function count(){ return cart.lines.reduce(function(n,l){ return n + l.qty; }, 0); }
-function total(){ return cart.lines.reduce(function(n,l){ return n + l.qty*l.price; }, 0); }
+function subtotal(){ return cart.lines.reduce(function(n,l){ return n + (l.price + (l.cfee || 0))*l.qty; }, 0); }
+function zoneFee(){
+  if(cart.mode !== 'delivery' || !cart.zone) return 0;
+  return Number(cart.zfee) || 0;
+}
+function crustFee(v){ return (v && CRUST_FEE[v.label]) ? CRUST_FEE[v.label] : 0; }
+function lineTotal(l){ return (l.price + (l.cfee || 0)) * l.qty; }
+function total(){ return subtotal() + zoneFee(); }
 function money(n){ return n.toLocaleString('en-US') + ' ' + CUR; }
 
 /* ---------- bottom bar ---------- */
@@ -655,12 +740,12 @@ function renderBar(){
 }
 
 /* ---------- add sheet ---------- */
-var addSheet = $('#cAddSheet'), addCard = $('#cAddCard');
-var curItem = null, curVar = 0, curQty = 1;
+var addSheet = $('#cAddSheet');
+var curItem = null, curVar = 0, curQty = 1, curCrust = 'بدون';
 
 function openAdd(id){
   var it = byId[id]; if(!it) return;
-  curItem = it; curVar = 0; curQty = 1;
+  curItem = it; curVar = 0; curQty = 1; curCrust = 'بدون';
   $('#cAddName').textContent = it.name;
   var sizes = $('#cAddSizes');
   sizes.innerHTML = '';
@@ -678,32 +763,57 @@ function openAdd(id){
       sizes.appendChild(b);
     });
     sizes.style.display = 'flex';
+    $('#cSizeLbl').style.display = 'block';
   } else {
     sizes.style.display = 'none';
+    $('#cSizeLbl').style.display = 'none';
   }
+  var crustOk = it.pizza && it.vars.length > 1;
+  $('#cCrustWrap').style.display = crustOk ? 'block' : 'none';
+  if(!crustOk) curCrust = '';
+  $$('#cCrust button').forEach(function(b){ b.classList.toggle('sel', b.getAttribute('data-crust') === 'بدون'); });
+  $('#cNote').value = '';
   paintAdd();
   addSheet.classList.add('on');
 }
 function paintAdd(){
   var v = curItem.vars[curVar];
+  var cf = (curItem.pizza && curItem.vars.length > 1 && curCrust === 'نعم') ? crustFee(v) : 0;
   $('#cAddQty').textContent = curQty;
   $('#cAddMinus').disabled = curQty <= 1;
-  $('#cAddTotal').textContent = money(v.price * curQty);
+  $('#cAddTotal').textContent = money((v.price + cf) * curQty);
   $('#cAddBtn').disabled = !v.price;
-  $('#cAddBtn').textContent = v.price ? 'أضف للسلة — ' + money(v.price*curQty) : 'السعر غير متاح';
+  $('#cAddBtn').textContent = v.price ? 'أضف للسلة — ' + money((v.price+cf)*curQty) : 'السعر غير متاح';
+  var note = $('#cCrustFee');
+  if(note){
+    if(cf) { note.style.display='block'; note.textContent = 'حشو الأطراف +' + money(cf) + ' (مقاس ' + v.label + ')'; }
+    else { note.style.display='none'; }
+  }
 }
 function closeAdd(){ addSheet.classList.remove('on'); curItem = null; }
+
+$$('#cCrust button').forEach(function(b){
+  b.addEventListener('click', function(){
+    curCrust = b.getAttribute('data-crust');
+    $$('#cCrust button').forEach(function(x){ x.classList.remove('sel'); });
+    b.classList.add('sel');
+    paintAdd();
+  });
+});
 
 $('#cAddBtn').addEventListener('click', function(){
   if(!curItem) return;
   var v = curItem.vars[curVar];
-  var key = curItem.id + '|' + v.label;
+  var crust = (curItem.pizza && curItem.vars.length > 1) ? curCrust : '';
+  var cfee = (crust === 'نعم') ? crustFee(v) : 0;
+  var note = ($('#cNote').value || '').replace(/\s+/g, ' ').trim();
+  var key = curItem.id + '|' + v.label + '|' + crust + '|' + note;
   var ex = null;
   for(var i=0;i<cart.lines.length;i++){ if(cart.lines[i].key === key) ex = cart.lines[i]; }
   if(ex){ ex.qty += curQty; }
   else {
     cart.lines.push({key: key, id: curItem.id, name: curItem.name, sec: curItem.sec,
-                     label: v.label, price: v.price, qty: curQty});
+                     label: v.label, price: v.price, cfee: cfee, qty: curQty, crust: crust, note: note});
   }
   save(); renderBar(); renderCart();
   var nm = curItem.name;
@@ -737,9 +847,12 @@ function renderCart(){
   cart.lines.forEach(function(l, i){
     var li = document.createElement('li');
     li.className = 'c-line';
+    var chip = l.crust ? '<span class="c-chip">حشو أطراف كيري: ' + l.crust + (l.cfee ? ' (+' + money(l.cfee) + ')' : '') + '</span>' : '';
+    var note = l.note ? '<span class="c-lnote">ملاحظة: ' + l.note + '</span>' : '';
     li.innerHTML =
       '<div class="c-line-t"><b>' + l.name + (l.label ? ' <small style="display:inline;font-size:12px;color:#6b625c">(' + l.label + ')</small>' : '') + '</b>' +
-      '<small>' + money(l.price) + ' × ' + l.qty + ' = <i>' + money(l.price*l.qty) + '</i></small></div>' +
+      chip + note +
+      '<small style="margin-top:6px">' + money(l.price + (l.cfee || 0)) + ' × ' + l.qty + ' = <i>' + money((l.price + (l.cfee || 0))*l.qty) + '</i></small></div>' +
       '<div class="c-line-r"><div class="c-mini"><button type="button" data-m="1" data-i="' + i + '">−</button>' +
       '<span>' + l.qty + '</span><button type="button" data-p="1" data-i="' + i + '">+</button></div>' +
       '<button type="button" class="c-del" data-x="1" data-i="' + i + '">امسح</button></div>';
@@ -754,35 +867,125 @@ function renderCart(){
   $$('#cLines [data-x]').forEach(function(b){ b.addEventListener('click', function(){
     cart.lines.splice(+b.getAttribute('data-i'), 1); save(); renderBar(); renderCart(); }); });
 
-  $('#cCartTotal').textContent = money(total());
+  /* totals */
+  var fee = zoneFee();
+  $('#cSumSub').textContent = money(subtotal());
+  $('#cSumFee').textContent = money(fee);
+  $('#cSumFeeLbl').textContent = 'التوصيل' + (cart.zone ? ' — ' + cart.zone : '');
+  $('#cSumFeeRow').style.display = (cart.mode === 'delivery') ? 'flex' : 'none';
+  $('#cCartTotal').textContent = money(subtotal() + fee);
 
   /* details */
   var sel = $('#cBranch');
   if(sel.options.length < 2){
-    DATA.branches.forEach(function(b, i){
+    DATA.branches.forEach(function(b){
       var o = document.createElement('option');
       o.value = b.name; o.textContent = b.name + ' — ' + b.addr;
       sel.appendChild(o);
     });
   }
   sel.value = cart.branch || '';
+
+  if(cart.zone) $('#cZoneQ').value = cart.zone;
+  renderZones();
+
+  $('#cName').value = cart.name || '';
+  $('#cPhone1').value = cart.phone1 || '';
+  $('#cPhone2').value = cart.phone2 || '';
   $('#cAddress').value = cart.address || '';
   $$('.c-mode').forEach(function(b){ b.classList.toggle('sel', b.getAttribute('data-mode') === cart.mode); });
   $('#cAddrWrap').style.display = cart.mode === 'pickup' ? 'none' : 'block';
+  $('#cZoneWrap').style.display = cart.mode === 'pickup' ? 'none' : 'block';
   validate();
 }
 
-$('#cBranch').addEventListener('change', function(){ cart.branch = this.value; save(); validate(); });
+function bindField(sel, key){
+  var el = $(sel);
+  el.addEventListener('input', function(){ cart[key] = this.value; save(); validate(); });
+  el.addEventListener('change', function(){ cart[key] = this.value; save(); validate(); });
+}
+bindField('#cName', 'name');
+bindField('#cPhone1', 'phone1');
+bindField('#cPhone2', 'phone2');
+bindField('#cAddress', 'address');
+bindField('#cBranch', 'branch');
+$('#cBranch').addEventListener('change', function(){
+  cart.zone = ''; cart.zfee = 0; $('#cZoneQ').value = '';
+  renderCart();
+});
+
+/* ---------- zone picker (searchable) ---------- */
+var zq = $('#cZoneQ'), zlist = $('#cZoneList');
+function normAr(s){
+  return String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+    .replace(/[^0-9A-Za-z\u0621-\u064A\s]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function branchZones(){
+  var b = null;
+  for(var i=0;i<DATA.branches.length;i++){ if(DATA.branches[i].name === cart.branch) b = DATA.branches[i]; }
+  if(!b) return null;
+  for(var j=0;j<DATA.zones.length;j++){ if(DATA.zones[j].branch === b.zkey) return DATA.zones[j].zones; }
+  return [];
+}
+function renderZones(){
+  if(!zlist) return;
+  zlist.innerHTML = '';
+  if(!cart.branch){
+    zlist.innerHTML = '<div class="c-zempty">اختار الفرع الأول عشان تظهر مناطق التوصيل ورسومها.</div>';
+    return;
+  }
+  var zones = branchZones();
+  if(zones === null || !zones.length){
+    zlist.innerHTML = '<div class="c-zempty">مفيش مناطق مسجلة للفرع ده.</div>';
+    return;
+  }
+  var q = normAr(zq.value);
+  var matches = zones.filter(function(z){ return !q || normAr(z.name).indexOf(q) > -1; });
+  if(!matches.length){
+    zlist.innerHTML = '<div class="c-zempty">مفيش منطقة بالاسم ده. جرّب كلمة تانية.</div>';
+    return;
+  }
+  var CAP = 60, shown = 0;
+  matches.slice(0, CAP).forEach(function(z){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'c-zrow' + (cart.zone === z.name ? ' on' : '');
+    b.innerHTML = '<b>' + z.name + '</b><i>' + money(z.fee) + '</i>';
+    b.addEventListener('click', function(){
+      cart.zone = z.name; cart.zfee = z.fee;
+      zq.value = z.name;
+      save(); renderZones(); renderCart();
+    });
+    zlist.appendChild(b); shown++;
+  });
+  if(matches.length > shown){
+    var m = document.createElement('div');
+    m.className = 'c-zmore';
+    m.textContent = 'لسه ' + (matches.length - shown) + ' منطقة تانية — اكتب حرفين زيادة لتصفية النتائج';
+    zlist.appendChild(m);
+  }
+}
+if(zq){
+  zq.addEventListener('input', function(){
+    if(cart.zone && zq.value.trim() !== cart.zone){ cart.zone = ''; cart.zfee = 0; save(); renderCart(); }
+    renderZones();
+  });
+}
+
 $$('.c-mode').forEach(function(b){
   b.addEventListener('click', function(){
     cart.mode = b.getAttribute('data-mode'); save();
     $$('.c-mode').forEach(function(x){ x.classList.remove('sel'); });
     b.classList.add('sel');
     $('#cAddrWrap').style.display = cart.mode === 'pickup' ? 'none' : 'block';
-    validate();
+    $('#cZoneWrap').style.display = cart.mode === 'pickup' ? 'none' : 'block';
+    renderCart();
   });
 });
-$('#cAddress').addEventListener('input', function(){ cart.address = this.value; save(); validate(); });
+
+function digits(s){ return String(s || '').replace(/[^0-9]/g, ''); }
+function phoneOk(s){ var d = digits(s); return d.length >= 10 && d.length <= 13; }
 
 function validate(){
   var wa = $('#cSend');
@@ -791,6 +994,9 @@ function validate(){
   if(!cart.branch) miss.push('اختار الفرع');
   if(!cart.mode) miss.push('اختار توصيل ولا استلام');
   if(cart.mode === 'delivery' && cart.address.trim().length < 5) miss.push('اكتب العنوان');
+  if(cart.mode === 'delivery' && !cart.zone) miss.push('اختار المنطقة');
+  if(!cart.name || cart.name.trim().length < 2) miss.push('اكتب الاسم');
+  if(!phoneOk(cart.phone1)) miss.push('رقم الموبايل');
   var hint = $('#cHint');
   if(miss.length){
     hint.style.display = 'block';
@@ -800,6 +1006,7 @@ function validate(){
     wa.setAttribute('aria-disabled', 'true');
   } else {
     hint.style.display = 'none';
+    hint.classList.remove('ok');
     wa.classList.remove('off');
     wa.removeAttribute('aria-disabled');
     wa.setAttribute('href', buildLink());
@@ -808,23 +1015,66 @@ function validate(){
 }
 
 /* ---------- WhatsApp message ---------- */
+function orderStamp(){
+  var now = new Date();
+  function parts(opt){
+    var o = { timeZone: 'Africa/Cairo' };
+    for(var k in opt) o[k] = opt[k];
+    var out = {};
+    new Intl.DateTimeFormat('en-GB', o).formatToParts(now).forEach(function(x){ out[x.type] = x.value; });
+    return out;
+  }
+  var d = parts({ year: 'numeric', month: '2-digit', day: '2-digit' });
+  var t = parts({ hour: '2-digit', minute: '2-digit', hour12: true });
+  var wd = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long' }).format(now);
+  var ampm = (t.dayPeriod || '').toLowerCase().indexOf('pm') > -1 ? 'م' : 'ص';
+  return wd + ' ' + d.day + '/' + d.month + '/' + d.year + ' — ' + t.hour + ':' + t.minute + ' ' + ampm;
+}
 function buildMessage(){
   var L = [];
-  L.push('\u{1F355} طلب جديد من منيو الإسراء');
+  var bar = '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501';
+
+  /* 1. header */
+  L.push('\u{1F355} طلب جديد — منيو بيتزا الإسراء');
+  L.push(orderStamp());
   L.push('');
+
+  /* 2. customer */
+  L.push('الاسم: ' + cart.name.trim());
+  L.push('رقم ١: ' + cart.phone1.trim());
+  if(cart.phone2.trim()) L.push('رقم ٢: ' + cart.phone2.trim());
+  L.push('');
+
+  /* 3. delivery */
   L.push('الفرع: ' + cart.branch);
-  L.push('الطلب: ' + (cart.mode === 'pickup' ? 'استلام من الفرع' : 'توصيل'));
-  if(cart.mode === 'delivery') L.push('العنوان: ' + cart.address.trim());
+  L.push('الطريقة: ' + (cart.mode === 'pickup' ? 'استلام من الفرع' : 'توصيل'));
+  if(cart.mode === 'delivery'){
+    L.push('الزون: ' + cart.zone);
+    L.push('العنوان: ' + cart.address.trim());
+  }
   L.push('');
+
+  /* 4. items — one line each, its notes indented underneath */
   L.push('الأصناف:');
   cart.lines.forEach(function(l, i){
     var secn = DATA.sections[l.sec] || '';
-    L.push((i+1) + ') ' + (secn ? secn + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
-           ' × ' + l.qty + ' = ' + money(l.price*l.qty));
+    var line = (i+1) + ') ' + (secn ? secn + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
+               ' × ' + l.qty + ' = ' + money((l.price + (l.cfee || 0)) * l.qty);
+    L.push(line);
+    if(l.crust) L.push('   \u2022 حشو أطراف كيري: ' + l.crust + (l.cfee ? ' (+' + money(l.cfee) + ')' : ''));
+    if(l.note) L.push('   \u2022 ملاحظة: ' + l.note);
   });
   L.push('');
-  L.push('الإجمالي: ' + money(total()));
-  if(cart.mode === 'delivery') L.push('(رسوم التوصيل تُحدَّد معاكم على واتساب)');
+
+  /* 5. totals */
+  L.push('الإجمالي قبل التوصيل: ' + money(subtotal()));
+  if(cart.mode === 'delivery') L.push('رسوم التوصيل — ' + cart.zone + ': ' + money(zoneFee()));
+  else L.push('رسوم التوصيل: 0 ج.م (استلام من الفرع)');
+  L.push('الإجمالي النهائي: ' + money(total()));
+  L.push('');
+
+  /* 6. closing separator */
+  L.push(bar);
   return L.join('\n');
 }
 function buildLink(){
