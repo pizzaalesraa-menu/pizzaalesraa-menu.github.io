@@ -677,11 +677,7 @@ body{
    ====================================================================== */
 var WA_NUMBER = "201063922247";
 
-/* ======================================================================
-   ORDER LOG — paste the Google Apps Script Web app URL between the quotes
-   (the one ending in /exec). Leave it empty ("") and nothing is logged.
-   ====================================================================== */
-var ORDER_LOG_URL = "";
+
 
 /* ======================================================================
    DELIVERY ZONES
@@ -1095,52 +1091,8 @@ function buildMessage(){
 function buildLink(){
   return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage());
 }
-/* fire-and-forget copy of the order to the log sheet; never blocks WhatsApp */
-function logOrder(){
-  if(!ORDER_LOG_URL) return;
-  try{
-    var lines = cart.lines.map(function(l, i){
-      var tag = (DATA.tags && DATA.tags[l.sec]) || '';
-      if(tag && l.name.indexOf(tag) === 0) tag = '';
-      var s = (i+1) + ') ' + (tag ? tag + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
-              ' × ' + l.qty + ' = ' + money((l.price + (l.cfee || 0)) * l.qty);
-      if(l.crust) s += ' | حشو أطراف كيري' + (l.cfee ? ' +' + money(l.cfee) : '');
-      if(l.note) s += ' | ملاحظة: ' + l.note;
-      return s;
-    }).join('\n');
-    var payload = {
-      time: new Date().toISOString(),
-      name: cart.name.trim(),
-      phone1: cart.phone1.trim(),
-      phone2: cart.phone2.trim(),
-      branch: cart.branch,
-      method: cart.mode === 'pickup' ? 'استلام من الفرع' : 'توصيل',
-      zone: cart.mode === 'delivery' ? cart.zone : '',
-      address: cart.mode === 'delivery' ? cart.address.trim() : '',
-      items: lines,
-      subtotal: subtotal(),
-      fee: zoneFee(),
-      total: total()
-    };
-    var opt = {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload),
-      keepalive: true
-    };
-    if(window.AbortController){
-      var ctl = new AbortController();
-      opt.signal = ctl.signal;
-      setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 2500);
-    }
-    fetch(ORDER_LOG_URL, opt).catch(function(){});
-  }catch(e){}
-}
-
 $('#cSend').addEventListener('click', function(e){
   if(!validate()){ e.preventDefault(); return; }
-  logOrder();
   this.setAttribute('href', buildLink());
   setTimeout(function(){ say('الرسالة جاهزة في واتساب — ابعتـها'); }, 300);
 });
