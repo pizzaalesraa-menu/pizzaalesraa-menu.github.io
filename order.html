@@ -1110,8 +1110,8 @@ function buildMessage(){
     var tag = (DATA.tags && DATA.tags[l.sec]) || '';
     if(tag && l.name.indexOf(tag) === 0) tag = '';
     L.push((i+1) + ') ' + (tag ? tag + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
-           ' × ' + l.qty + ' = ' + money(l.price * l.qty));
-    if(l.crust) L.push('   - حشو أطراف كيري' + (l.cfee ? ': ' + l.cfee + ' × ' + l.qty + ' = ' + money(l.cfee * l.qty) : ''));
+           ' — الكمية ' + l.qty + ' — السعر ' + money(l.price * l.qty));
+    if(l.crust) L.push('   - حشو أطراف كيري' + (l.cfee ? ' — الكمية ' + l.qty + ' — السعر ' + money(l.cfee * l.qty) : ''));
     if(l.note) L.push('   - ملاحظة: ' + l.note);
   });
   L.push('');
