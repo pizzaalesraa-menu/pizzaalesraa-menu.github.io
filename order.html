@@ -828,7 +828,7 @@ $('#cAddBtn').addEventListener('click', function(){
     cart.lines.push({key: key, id: curItem.id, name: curItem.name, sec: curItem.sec,
                      label: v.label, price: v.price, cfee: cfee, qty: curQty, crust: crust, note: note});
   }
-  if(!cart.orderNo || cart.sent){ cart.orderNo = orderNo(); cart.sent = false; }
+  if(!cart.orderNo || cart.sent){ cart.orderNo = orderNo(); cart.orderSeq = ''; cart.sent = false; }
   save(); renderBar(); renderCart();
   var nm = curItem.name;
   closeAdd();
@@ -854,7 +854,11 @@ cartSheet.addEventListener('click', function(e){ if(e.target === cartSheet) clos
 
 function renderCart(){
   var noEl = $('#cOrderNo');
-  if(noEl) noEl.textContent = cart.orderNo ? 'رقم الطلب: ' + cart.orderNo : 'رقم الطلب: يتحدد أول ما تضيف صنف';
+  if(noEl){
+    if(cart.orderSeq) noEl.textContent = 'طلب جديد رقم (' + cart.orderSeq + ')';
+    else if(cart.sent && cart.orderNo) noEl.textContent = 'رقم الطلب: ' + cart.orderNo;
+    else noEl.textContent = 'رقم الطلب: يتحدد عند الإرسال';
+  }
   var ul = $('#cLines');
   ul.innerHTML = '';
   if(!cart.lines.length){
@@ -863,12 +867,12 @@ function renderCart(){
   cart.lines.forEach(function(l, i){
     var li = document.createElement('li');
     li.className = 'c-line';
-    var chip = l.crust ? '<span class="c-chip">حشو أطراف كيري' + (l.cfee ? ' +' + money(l.cfee) : '') + '</span>' : '';
+    var chip = l.crust ? '<span class="c-chip">حشو أطراف كيري' + (l.cfee ? ': ' + l.cfee + ' × ' + l.qty + ' = ' + money(l.cfee * l.qty) : '') + '</span>' : '';
     var note = l.note ? '<span class="c-lnote">ملاحظة: ' + l.note + '</span>' : '';
     li.innerHTML =
       '<div class="c-line-t"><b>' + l.name + (l.label ? ' <small style="display:inline;font-size:12px;color:#6b625c">(' + l.label + ')</small>' : '') + '</b>' +
       chip + note +
-      '<small style="margin-top:6px">' + money(l.price + (l.cfee || 0)) + ' × ' + l.qty + ' = <i>' + money((l.price + (l.cfee || 0))*l.qty) + '</i></small></div>' +
+      '<small style="margin-top:6px">' + money(l.price) + ' × ' + l.qty + ' = <i>' + money(l.price*l.qty) + '</i></small></div>' +
       '<div class="c-line-r"><div class="c-mini"><button type="button" data-m="1" data-i="' + i + '">−</button>' +
       '<span>' + l.qty + '</span><button type="button" data-p="1" data-i="' + i + '">+</button></div>' +
       '<button type="button" class="c-del" data-x="1" data-i="' + i + '">امسح</button></div>';
@@ -1048,6 +1052,25 @@ function orderStamp(){
   var ampm = (t.dayPeriod || '').toLowerCase().indexOf('pm') > -1 ? 'م' : 'ص';
   return wd + ' ' + d.day + '/' + d.month + '/' + d.year + ' — ' + t.hour + ':' + t.minute + ' ' + ampm;
 }
+/* daily sequential order number: a public counter, one key per Cairo day */
+var ORDER_COUNTER = 'https://abacus.jasoncameron.dev/hit/esraa-menu/orders-';
+function cairoDay(){
+  var o = {};
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .formatToParts(new Date()).forEach(function(x){ o[x.type] = x.value; });
+  return o.year + o.month + o.day;
+}
+function bumpOrderNo(cb){
+  var done = false;
+  function finish(v){ if(done) return; done = true; cb(v); }
+  var t = setTimeout(function(){ finish(null); }, 1500);   /* never hold WhatsApp longer than this */
+  try{
+    fetch(ORDER_COUNTER + cairoDay(), { cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(j){ clearTimeout(t); finish(j && j.value ? String(j.value) : null); })
+      .catch(function(){ clearTimeout(t); finish(null); });
+  }catch(e){ clearTimeout(t); finish(null); }
+}
 function orderNo(){
   var now = new Date();
   var o = {};
@@ -1063,7 +1086,7 @@ function buildMessage(){
 
   /* header */
   L.push('*\u{1F355} طلب جديد*');
-  L.push(f('رقم الطلب', cart.orderNo || orderNo()));
+  L.push(f('رقم الطلب', cart.orderSeq || cart.orderNo || orderNo()));
   L.push('*' + orderStamp() + '*');
   L.push('');
 
@@ -1087,8 +1110,8 @@ function buildMessage(){
     var tag = (DATA.tags && DATA.tags[l.sec]) || '';
     if(tag && l.name.indexOf(tag) === 0) tag = '';
     L.push((i+1) + ') ' + (tag ? tag + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
-           ' × ' + l.qty + ' = ' + money((l.price + (l.cfee || 0)) * l.qty));
-    if(l.crust) L.push('   - حشو أطراف كيري' + (l.cfee ? ' +' + money(l.cfee) : ''));
+           ' × ' + l.qty + ' = ' + money(l.price * l.qty));
+    if(l.crust) L.push('   - حشو أطراف كيري' + (l.cfee ? ': ' + l.cfee + ' × ' + l.qty + ' = ' + money(l.cfee * l.qty) : ''));
     if(l.note) L.push('   - ملاحظة: ' + l.note);
   });
   L.push('');
@@ -1126,14 +1149,26 @@ function countOrder(){
     }
   }catch(e){}
 }
+var sending = false;
 $('#cSend').addEventListener('click', function(e){
-  if(!validate()){ e.preventDefault(); return; }
+  e.preventDefault();
+  if(sending) return;
+  if(!validate()) return;
+  sending = true;
+  var btn = this, old = btn.textContent;
+  btn.textContent = 'بيجهّز الطلب...';
   if(!cart.orderNo) cart.orderNo = orderNo();
-  countOrder();
-  cart.sent = true;
-  save();
-  this.setAttribute('href', buildLink());
-  setTimeout(function(){ say('الرسالة جاهزة في واتساب — ابعتـها'); }, 300);
+  bumpOrderNo(function(num){
+    if(num) cart.orderSeq = num;          /* real daily serial when the counter answered */
+    cart.sent = true;
+    save();
+    countOrder();
+    var url = buildLink();
+    btn.textContent = old;
+    btn.setAttribute('href', url);
+    sending = false;
+    window.location.href = url;
+  });
 });
 
 /* ---------- tabs + search + section icons ---------- */
