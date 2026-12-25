@@ -1036,13 +1036,22 @@ function orderStamp(){
   var ampm = (t.dayPeriod || '').toLowerCase().indexOf('pm') > -1 ? 'م' : 'ص';
   return wd + ' ' + d.day + '/' + d.month + '/' + d.year + ' — ' + t.hour + ':' + t.minute + ' ' + ampm;
 }
+function orderNo(){
+  var now = new Date();
+  var o = {};
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: '2-digit', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(now).forEach(function(x){ o[x.type] = x.value; });
+  return o.year + o.month + o.day + '-' + o.hour + o.minute;
+}
 function buildMessage(){
   var L = [];
   var bar = '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501';
   function f(k, v){ return '*' + k + ':* ' + v; }
 
   /* header */
-  L.push('*\u{1F355} طلب جديد — منيو بيتزا الإسراء*');
+  L.push('*\u{1F355} طلب جديد*');
+  L.push(f('رقم الطلب', orderNo()));
   L.push('*' + orderStamp() + '*');
   L.push('');
 
