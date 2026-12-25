@@ -1063,8 +1063,7 @@ function buildMessage(){
   /* items */
   L.push('*الأصناف*');
   cart.lines.forEach(function(l, i){
-    var secn = DATA.sections[l.sec] || '';
-    L.push('*' + (i+1) + ')* ' + (secn ? secn + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
+    L.push('*' + (i+1) + ')* ' + l.name + (l.label ? ' (' + l.label + ')' : '') +
            ' × ' + l.qty + ' = ' + money((l.price + (l.cfee || 0)) * l.qty));
     if(l.crust) L.push('     \u2022 حشو أطراف كيري: ' + l.crust + (l.cfee ? ' (+' + money(l.cfee) + ')' : ''));
     if(l.note) L.push('     \u2022 ملاحظة: ' + l.note);
