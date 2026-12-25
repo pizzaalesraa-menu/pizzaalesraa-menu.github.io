@@ -558,6 +558,8 @@ body{
   font:800 14px/1.2 'Segoe UI',Tahoma,Arial,sans-serif;color:#4a4440}
 .c-mode.sel{border-color:#C1121F;background:#FFF1F1;color:#8F0D17}
 .c-hint{font-size:12.5px;color:#8F0D17;background:#FFF1F1;border-radius:10px;padding:8px 10px;margin-top:10px;line-height:1.6}
+.c-cash{margin:10px 0 0;text-align:center;font-size:13.5px;font-weight:900;color:#8F0D17;background:#FFF6E8;
+  border:1px solid #F09A3C;border-radius:12px;padding:10px 12px}
 .c-note{font-size:12px;color:#6b625c;margin-top:8px;line-height:1.6}
 .c-toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-16px);background:#0F7B4A;color:#fff;
   font:800 13.5px/1.2 'Segoe UI',Tahoma,Arial,sans-serif;padding:10px 16px;border-radius:999px;z-index:2147483100;
@@ -663,6 +665,7 @@ body{
 
     <div class="c-hint" id="cHint"></div>
     <a class="c-btn c-btn-wa" id="cSend" href="#" target="_blank" rel="noopener">أرسل الطلب على واتساب</a>
+    <p class="c-cash">الدفع نقدي فقط عند استلام الأوردر</p>
     <p class="c-note">هيتفتح واتساب والرسالة مكتوبة وجاهزة — انت بس تبعتـها.</p>
   </div>
 </div>
@@ -1033,47 +1036,52 @@ function orderStamp(){
 function buildMessage(){
   var L = [];
   var bar = '\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501';
+  function f(k, v){ return '*' + k + ':* ' + v; }
 
-  /* 1. header */
-  L.push('\u{1F355} طلب جديد — منيو بيتزا الإسراء');
-  L.push(orderStamp());
+  /* header */
+  L.push('*\u{1F355} طلب جديد — منيو بيتزا الإسراء*');
+  L.push('*' + orderStamp() + '*');
   L.push('');
 
-  /* 2. customer */
-  L.push('الاسم: ' + cart.name.trim());
-  L.push('رقم ١: ' + cart.phone1.trim());
-  if(cart.phone2.trim()) L.push('رقم ٢: ' + cart.phone2.trim());
+  /* customer */
+  L.push('*بيانات العميل*');
+  L.push(f('الاسم', cart.name.trim()));
+  L.push(f('رقم ١', cart.phone1.trim()));
+  if(cart.phone2.trim()) L.push(f('رقم ٢', cart.phone2.trim()));
   L.push('');
 
-  /* 3. delivery */
-  L.push('الفرع: ' + cart.branch);
-  L.push('الطريقة: ' + (cart.mode === 'pickup' ? 'استلام من الفرع' : 'توصيل'));
+  /* delivery */
+  L.push('*بيانات التوصيل*');
+  L.push('*الفرع:* *' + cart.branch + '*');
+  L.push(f('الطريقة', cart.mode === 'pickup' ? 'استلام من الفرع' : 'توصيل'));
   if(cart.mode === 'delivery'){
-    L.push('الزون: ' + cart.zone);
-    L.push('العنوان: ' + cart.address.trim());
+    L.push(f('الزون', cart.zone));
+    L.push(f('العنوان', cart.address.trim()));
   }
   L.push('');
 
-  /* 4. items — one line each, its notes indented underneath */
-  L.push('الأصناف:');
+  /* items */
+  L.push('*الأصناف*');
   cart.lines.forEach(function(l, i){
     var secn = DATA.sections[l.sec] || '';
-    var line = (i+1) + ') ' + (secn ? secn + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
-               ' × ' + l.qty + ' = ' + money((l.price + (l.cfee || 0)) * l.qty);
-    L.push(line);
-    if(l.crust) L.push('   \u2022 حشو أطراف كيري: ' + l.crust + (l.cfee ? ' (+' + money(l.cfee) + ')' : ''));
-    if(l.note) L.push('   \u2022 ملاحظة: ' + l.note);
+    L.push('*' + (i+1) + ')* ' + (secn ? secn + ' — ' : '') + l.name + (l.label ? ' (' + l.label + ')' : '') +
+           ' × ' + l.qty + ' = ' + money((l.price + (l.cfee || 0)) * l.qty));
+    if(l.crust) L.push('     \u2022 حشو أطراف كيري: ' + l.crust + (l.cfee ? ' (+' + money(l.cfee) + ')' : ''));
+    if(l.note) L.push('     \u2022 ملاحظة: ' + l.note);
   });
   L.push('');
 
-  /* 5. totals */
-  L.push('الإجمالي قبل التوصيل: ' + money(subtotal()));
-  if(cart.mode === 'delivery') L.push('رسوم التوصيل — ' + cart.zone + ': ' + money(zoneFee()));
-  else L.push('رسوم التوصيل: 0 ج.م (استلام من الفرع)');
-  L.push('الإجمالي النهائي: ' + money(total()));
+  /* totals + payment */
+  L.push('*الحساب*');
+  L.push(f('الإجمالي قبل التوصيل', money(subtotal())));
+  if(cart.mode === 'delivery') L.push(f('رسوم التوصيل — ' + cart.zone, money(zoneFee())));
+  else L.push(f('رسوم التوصيل', '0 ج.م (استلام من الفرع)'));
+  L.push(f('الإجمالي النهائي', money(total())));
+  L.push('');
+  L.push('*\u{1F4B5} الدفع نقدي فقط عند استلام الأوردر*');
   L.push('');
 
-  /* 6. closing separator */
+  /* closing separator */
   L.push(bar);
   return L.join('\n');
 }
