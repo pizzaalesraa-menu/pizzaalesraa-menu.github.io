@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>الإسراء | اطلب أونلاين — أرسل طلبك على واتساب</title><meta name="description" content="اطلب من منيو بيتزا الإسراء: اختار الأصناف والمقاسات، اكتب عنوانك، وابعت طلبك على واتساب."><meta name="theme-color" content="#B7262C"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>الإسراء | اطلب أونلاين — أرسل طلبك على واتساب</title><meta name="description" content="اطلب من منيو بيتزا الإسراء: اختار الأصناف والمقاسات، اكتب عنوانك، وابعت طلبك على واتساب."><meta name="theme-color" content="#B7262C"><script>window.goatcounter={no_onload:true};</script><script data-goatcounter="https://pizzaalesraa-menu.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <style>
 .pm-credit-btns a.call{background:transparent!important;color:#C1121F!important}.pm-credit-btns a.wa{background:transparent!important;color:#0F7B4A!important}.pm-ft-social,.pm-ft-div{display:none!important}
 .pm-splash{display:none!important}.pm-hero-img{opacity:1!important;transform:none!important}
@@ -521,6 +521,8 @@ body{
 .c-btn-wa.off{background:#d8d2ca;color:#8b8279;pointer-events:none}
 
 /* cart lines */
+.c-ordno{display:inline-block;margin:0 0 8px;font:800 12.5px/1.4 'Segoe UI',Tahoma,Arial,sans-serif;color:#8F0D17;
+  background:#FFF6E8;border:1px dashed #E0B27C;border-radius:999px;padding:5px 12px}
 .c-lines{margin:0 0 6px;padding:0;list-style:none}
 .c-line{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #f0e6d8}
 .c-line:last-child{border-bottom:0}
@@ -620,6 +622,7 @@ body{
 <div class="c-sheet" id="cCartSheet">
   <div class="c-card">
     <div class="c-head"><h3>طلبك</h3><button class="c-x" id="cCartClose" type="button" aria-label="إغلاق">&times;</button></div>
+    <div class="c-ordno" id="cOrderNo"></div>
     <ul class="c-lines" id="cLines"></ul>
     <div class="c-sum">
       <div><span>إجمالي الأصناف</span><b id="cSumSub"></b></div>
@@ -661,6 +664,10 @@ body{
     <div class="c-field" id="cAddrWrap">
       <label for="cAddress">العنوان (الشارع والمنطقة)</label>
       <textarea id="cAddress" placeholder="مثال: شارع بورسعيد، أمام مطبعة السعادة، الدور التالت"></textarea>
+    </div>
+    <div class="c-field">
+      <label for="cOrderNote">ملاحظة على الأوردر (اختياري)</label>
+      <textarea id="cOrderNote" placeholder="مثال: من غير بصل في أي صنف"></textarea>
     </div>
 
     <div class="c-hint" id="cHint"></div>
@@ -821,6 +828,7 @@ $('#cAddBtn').addEventListener('click', function(){
     cart.lines.push({key: key, id: curItem.id, name: curItem.name, sec: curItem.sec,
                      label: v.label, price: v.price, cfee: cfee, qty: curQty, crust: crust, note: note});
   }
+  if(!cart.orderNo || cart.sent){ cart.orderNo = orderNo(); cart.sent = false; }
   save(); renderBar(); renderCart();
   var nm = curItem.name;
   closeAdd();
@@ -845,6 +853,8 @@ $('#cCartClose').addEventListener('click', closeCart);
 cartSheet.addEventListener('click', function(e){ if(e.target === cartSheet) closeCart(); });
 
 function renderCart(){
+  var noEl = $('#cOrderNo');
+  if(noEl) noEl.textContent = cart.orderNo ? 'رقم الطلب: ' + cart.orderNo : 'رقم الطلب: يتحدد أول ما تضيف صنف';
   var ul = $('#cLines');
   ul.innerHTML = '';
   if(!cart.lines.length){
@@ -899,6 +909,7 @@ function renderCart(){
   $('#cPhone1').value = cart.phone1 || '';
   $('#cPhone2').value = cart.phone2 || '';
   $('#cAddress').value = cart.address || '';
+  $('#cOrderNote').value = cart.onote || '';
   $$('.c-mode').forEach(function(b){ b.classList.toggle('sel', b.getAttribute('data-mode') === cart.mode); });
   $('#cAddrWrap').style.display = cart.mode === 'pickup' ? 'none' : 'block';
   $('#cZoneWrap').style.display = cart.mode === 'pickup' ? 'none' : 'block';
@@ -915,6 +926,7 @@ bindField('#cPhone1', 'phone1');
 bindField('#cPhone2', 'phone2');
 bindField('#cAddress', 'address');
 bindField('#cBranch', 'branch');
+bindField('#cOrderNote', 'onote');
 $('#cBranch').addEventListener('change', function(){
   cart.zone = ''; cart.zfee = 0; $('#cZoneQ').value = '';
   renderCart();
@@ -1042,7 +1054,7 @@ function orderNo(){
   new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: '2-digit', month: '2-digit',
     day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(now).forEach(function(x){ o[x.type] = x.value; });
-  return o.year + o.month + o.day + '-' + o.hour + o.minute;
+  return '\u200E' + o.year + o.month + o.day + '-' + o.hour + o.minute + '\u200E';
 }
 function buildMessage(){
   var L = [];
@@ -1051,7 +1063,7 @@ function buildMessage(){
 
   /* header */
   L.push('*\u{1F355} طلب جديد*');
-  L.push(f('رقم الطلب', orderNo()));
+  L.push(f('رقم الطلب', cart.orderNo || orderNo()));
   L.push('*' + orderStamp() + '*');
   L.push('');
 
@@ -1081,6 +1093,12 @@ function buildMessage(){
   });
   L.push('');
 
+  /* order-level note */
+  if(cart.onote && cart.onote.trim()){
+    L.push(f('ملاحظة', cart.onote.trim()));
+    L.push('');
+  }
+
   /* totals */
   if(cart.mode === 'delivery'){
     L.push(f('الإجمالي قبل التوصيل', money(subtotal())));
@@ -1100,8 +1118,20 @@ function buildMessage(){
 function buildLink(){
   return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage());
 }
+/* one order event into the menu's GoatCounter pipeline (same call shape as its click counter) */
+function countOrder(){
+  try{
+    if(window.goatcounter && window.goatcounter.count){
+      window.goatcounter.count({ path: 'order', event: true, title: 'order — ' + cart.branch });
+    }
+  }catch(e){}
+}
 $('#cSend').addEventListener('click', function(e){
   if(!validate()){ e.preventDefault(); return; }
+  if(!cart.orderNo) cart.orderNo = orderNo();
+  countOrder();
+  cart.sent = true;
+  save();
   this.setAttribute('href', buildLink());
   setTimeout(function(){ say('الرسالة جاهزة في واتساب — ابعتـها'); }, 300);
 });
