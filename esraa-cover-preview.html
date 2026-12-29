@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#C1121F">
+<title>بيتزا الإسراء</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:#C1121F;color:#fff;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+.cover{
+  min-height:100svh;min-height:100vh;
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(0,0,0,.055) 0 26%,rgba(0,0,0,0) 26.4%),
+    radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 39%,rgba(0,0,0,.045) 39.4% 40.6%,rgba(0,0,0,0) 41%),
+    radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 53%,rgba(0,0,0,.04) 53.4% 54.6%,rgba(0,0,0,0) 55%),
+    radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 67%,rgba(0,0,0,.033) 67.4% 68.6%,rgba(0,0,0,0) 69%),
+    radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 0 81%,rgba(0,0,0,.028) 81.4% 82.6%,rgba(0,0,0,0) 83%),
+    #C1121F;
+}
+/* ---------- top bar ---------- */
+.bar{
+  position:relative;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;background:#fff;
+  padding:8px 12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+.brand{
+  display:flex;align-items:center;background:#C1121F;border-radius:10px;
+  padding:7px 10px;box-shadow:0 3px 10px rgba(193,18,31,.28);
+}
+.brand img{display:block;height:19px;width:auto;filter:brightness(0) invert(1)}
+.acts{display:flex;align-items:center;gap:8px}
+.act{
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border:0;border-radius:50%;
+  background:#FFF1CF;cursor:pointer;padding:0;
+}
+.act svg{width:19px;height:19px;fill:none;stroke:#1B1B1B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act.dark{background:#1B1B1B}
+.act.dark svg{stroke:#fff}
+.act.red{background:#C1121F;border-radius:13px}
+.act.red svg{stroke:#fff}
+/* ---------- stage ---------- */
+.stage{
+  flex:1;position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(5px,1.1vh,12px);
+  padding:10px 18px 12px;text-align:center;min-height:0;
+}
+.badge{
+  width:clamp(78px,21vw,100px);aspect-ratio:1;flex:0 0 auto;
+  border:2.5px solid #fff;border-radius:28%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.05);
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+.badge img{width:72%;height:auto;filter:brightness(0) invert(1)}
+.name{
+  flex:0 0 auto;
+  background:#141414;color:#fff;border-radius:999px;
+  padding:8px 20px 9px;font-size:13px;font-weight:800;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+.hero{
+  flex:1 1 auto;min-height:0;width:100%;
+  display:flex;align-items:center;justify-content:center;
+  margin:2px 0;
+}
+.frame{position:relative;display:flex;align-items:center;justify-content:center;max-height:100%}
+.frame::after{
+  content:"";position:absolute;left:6%;right:6%;bottom:-1%;height:7%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.45),rgba(0,0,0,0) 72%);
+  z-index:-1;
+}
+.frame img{
+  display:block;width:min(82vw,360px);max-height:100%;height:auto;
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.22));
+}
+.line{
+  flex:0 0 auto;margin-top:2px;
+  font-size:clamp(14px,3.9vw,16px);font-weight:700;line-height:1.65;
+  max-width:19em;text-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.cta{
+  flex:0 0 auto;
+  display:flex;gap:10px;margin-top:clamp(8px,1.6vh,16px);width:100%;max-width:340px;
+}
+.btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:50px;border-radius:999px;text-decoration:none;
+  font-size:15px;font-weight:800;white-space:nowrap;
+}
+.btn.p{background:#141414;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.btn.s{background:#fff;color:#1B1B1B;box-shadow:0 10px 22px rgba(0,0,0,.16)}
+.btn.p svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tel{
+  flex:0 0 auto;margin-top:clamp(6px,1.1vh,10px);
+  display:inline-flex;align-items:center;gap:6px;
+  color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;opacity:.94;
+}
+.tel b{font-size:14px;letter-spacing:.5px}
+/* ---------- lace edge ---------- */
+.foot{background:#fff;margin-top:auto;position:relative;z-index:2}
+.lace{
+  height:15px;
+  background-image:radial-gradient(circle 15px at 50% 15px,#fff 96%,rgba(255,255,255,0) 100%);
+  background-size:30px 15px;background-repeat:repeat-x;background-position:50% 0;
+}
+.footbar{height:20px;background:#fff}
+/* ---------- hours sheet ---------- */
+.sheet{
+  position:fixed;inset:0;z-index:50;background:rgba(20,14,12,.55);
+  display:none;align-items:flex-end;
+}
+.sheet.on{display:flex}
+.sheet .in{
+  background:#FFF6E8;color:#1B1B1B;width:100%;border-radius:22px 22px 0 0;
+  padding:16px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;
+  animation:up .22s ease-out;
+}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{font-size:16px;margin-bottom:8px}
+.sheet p{font-size:13.5px;line-height:1.9;color:#4a4440}
+.sheet .t{margin-top:8px;font-size:15px;font-weight:800;color:#8F0D17}
+.sheet button{
+  margin-top:16px;border:0;background:#C1121F;color:#fff;
+  font-family:inherit;font-weight:800;font-size:14px;
+  border-radius:999px;padding:10px 30px;cursor:pointer;
+}
+@media (max-height:700px){
+  .badge{width:clamp(60px,16vw,76px)}
+  .hero img{width:min(70vw,300px)}
+  .line{font-size:13.5px}
+  .btn{min-height:44px;font-size:14px}
+  .name{padding:6px 18px 7px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="bar">
+    <div class="acts">
+      <button class="act" id="hrsBtn" type="button" aria-label="مواعيد العمل">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 1.9"/></svg>
+      </button>
+      <a class="act dark" href="index.html" aria-label="بحث في المنيو">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M16 16l4 4"/></svg>
+      </a>
+      <a class="act red" href="index.html" aria-label="المنيو">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </a>
+    </div>
+    <a class="brand" href="index.html" aria-label="بيتزا الإسراء">
+      <img src="logo-mark.png" alt="بيتزا الإسراء" width="417" height="132">
+    </a>
+  </div>
+
+  <div class="stage">
+    <div class="badge"><img src="logo-mark.png" alt="" width="417" height="132"></div>
+    <div class="name">بيتزا الإسراء</div>
+    <div class="hero">
+      <span class="frame">
+        <img id="heroImg" alt="بيتزا الإسراء"
+             src="https://pizzaalesraa.com/wp-content/uploads/2026/07/supremmeat-1-300x300.png"
+             srcset="https://pizzaalesraa.com/wp-content/uploads/2026/07/supremmeat-1-300x300.png 300w, https://pizzaalesraa.com/wp-content/uploads/2026/07/supremmeat-1-600x600.png 600w"
+             sizes="(max-width:520px) 82vw, 360px"
+             width="600" height="600" fetchpriority="high"
+             onerror="this.onerror=null;this.removeAttribute('srcset');this.src='slider-mwz5gl1y-nzb.jpg';this.style.filter='url(#cut) drop-shadow(0 10px 18px rgba(0,0,0,.22))'">
+      </span>
+    </div>
+    <p class="line">عجينة طرية، جبنة سايحة،<br>وطعم ما يتنسيش.</p>
+    <div class="cta">
+      <a class="btn p" href="order.html">اطلب دلوقتي
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 7l-5 5 5 5"/></svg>
+      </a>
+      <a class="btn s" href="index.html">شوف المنيو</a>
+    </div>
+    <a class="tel" href="tel:15410">أو اطلب على <b>15410</b></a>
+  </div>
+
+  <div class="foot"><div class="lace"></div><div class="footbar"></div></div>
+</div>
+
+<div class="sheet" id="hrsSheet">
+  <div class="in">
+    <h3>مواعيد العمل</h3>
+    <p>كل الفروع شغالة من السبت إلى الجمعة</p>
+    <div class="t">من 10 صباحًا حتى 3 فجرًا</div>
+    <button type="button" id="hrsClose">تمام</button>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="cut" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b"/>
+    <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.33 0.33 0.33 0 0" result="lum"/>
+    <feComponentTransfer in="lum" result="a"><feFuncA type="table" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0"/></feFuncA></feComponentTransfer>
+    <feMorphology in="a" operator="erode" radius="3" result="ae"/>
+    <feComposite in="SourceGraphic" in2="ae" operator="in"/>
+  </filter>
+</defs></svg>
+
+<script>
+(function(){
+  var sh=document.getElementById('hrsSheet');
+  document.getElementById('hrsBtn').addEventListener('click',function(){sh.classList.add('on')});
+  sh.addEventListener('click',function(e){if(e.target===sh||e.target.id==='hrsClose')sh.classList.remove('on')});
+})();
+</script>
+</body>
+</html>
