@@ -24,6 +24,7 @@
     color:var(--ink);
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
+    padding-bottom:88px;
   }
 
   /* ---------- toolbar (screen only) ---------- */
@@ -41,29 +42,34 @@
   }
   .tb-print{background:var(--red); color:#fff;}
   .tb-edit{background:var(--blue); color:#fff;}
-  .tb-back{background:#eef2f7; color:#243b53;}
   .screen-note{
-    max-width:210mm; margin:14px auto 90px; padding:0 8px;
+    max-width:210mm; margin:14px auto 0; padding:0 10px;
     font-size:13px; color:#5b6b7c; text-align:center;
   }
 
-  /* ---------- the A4 sheet ---------- */
+  /* ---------- the A4 pages ---------- */
+  #pagesWrap{position:relative; overflow:hidden; margin:0 auto;}
+  #pages{position:absolute; top:0; right:0; width:210mm; transform-origin:top right;}
+
   .sheet{
-    width:210mm; min-height:297mm; margin:14px auto 0; background:#fff;
+    width:210mm; height:297mm; margin:14px auto 0; background:#fff;
     box-shadow:0 6px 24px rgba(16,42,67,.18);
-    padding:4mm;
+    padding:4mm; overflow:hidden;
   }
   .frame{
     border:1.1mm solid var(--blue);
-    padding:5mm 6mm 4mm;
+    padding:6mm 7mm 5mm;
+    height:100%;
+    overflow:hidden;
     position:relative;
-    min-height:287mm;
-    display:flex; flex-direction:column;
   }
+
+  /* the hidden source document the pages are built from */
+  #cvDoc{display:none;}
 
   /* ---------- header ---------- */
   .cvhead{
-    position:relative; height:44mm; overflow:hidden; flex:0 0 auto;
+    position:relative; height:44mm; overflow:hidden;
   }
   .cvhead svg{position:absolute; inset:0; width:100%; height:100%; display:block;}
   .cvmark{
@@ -87,7 +93,7 @@
   .headinfo .mobile span{font-weight:700;}
 
   /* ---------- section bar ---------- */
-  .sec{margin-top:3.2mm; break-inside:avoid; page-break-inside:avoid;}
+  .sec{margin-top:3.4mm;}
   .bar{
     margin:0 0 2mm; padding:1.1mm 0;
     background:var(--bar);
@@ -97,7 +103,7 @@
   }
 
   /* ---------- personal ---------- */
-  .personal{display:flex; align-items:flex-start; gap:6mm;}
+  .personal{display:flex; flex-direction:row-reverse; align-items:flex-start; gap:6mm;}
   .photo{
     flex:0 0 30mm; width:30mm; height:36mm;
     border:0.4mm solid #9aa7b4; background:#f1f4f8;
@@ -129,103 +135,88 @@
   ul.bullets.blue li::before{background:var(--blue-deep);}
   ul.bullets li.empty{color:#b9c2cc;}
 
-  /* education rows reuse .row */
   .edu{margin:0; padding:0;}
   .edu .row{padding:0.8mm 0;}
 
-  .spacer{flex:1 1 auto;}
+  /* ---------- inside the editor's live preview iframe ---------- */
+  body.embedded{background:#fff; padding-bottom:0;}
+  body.embedded .toolbar, body.embedded .screen-note{display:none !important;}
+  body.embedded .sheet{margin:0 auto; box-shadow:none;}
 
-  /* ---------- print ---------- */
+  /* ---------- print (must stay last so it wins over everything) ---------- */
   @page{ size:A4; margin:0; }
   @media print{
     html,body{background:#fff; padding:0; margin:0;}
     .toolbar,.screen-note{display:none !important;}
-    .sheet{
-      width:210mm; min-height:0; margin:0; box-shadow:none; padding:4mm;
-    }
-    .frame{min-height:0; height:281mm;}
-    .sec{break-inside:avoid;}
-  }
-  /* inside the editor's live preview iframe */
-  body.embedded{background:#fff; padding-bottom:0;}
-  body.embedded .toolbar, body.embedded .screen-note{display:none !important;}
-  body.embedded .sheet{margin:0; box-shadow:none; width:100%; padding:3mm;}
 
-  @media (max-width:820px){
-    .sheet{width:100%; min-height:0; padding:3mm; margin-top:0;}
-    .frame{padding:4mm; min-height:0;}
-    .headinfo{left:30%;}
-    .headinfo h1{font-size:19pt;}
-    .cvmark{font-size:26pt; top:10mm; left:3mm;}
-    .headinfo .mobile{font-size:11pt;}
-    .bar{font-size:12pt;}
-    .row,ul.bullets li{font-size:11.5pt;}
-    .photo{flex:0 0 26mm; width:26mm; height:32mm;}
+    #pagesWrap{position:static; overflow:visible; width:auto !important; height:auto !important; margin:0;}
+    #pages{position:static; width:auto; transform:none !important;}
+
+    .sheet{
+      width:210mm; height:296.6mm; margin:0; padding:4mm;
+      box-shadow:none; overflow:hidden;
+      break-after:page; page-break-after:always;
+    }
+    .sheet:last-child{break-after:auto; page-break-after:auto;}
+    .frame{height:100%; overflow:hidden;}
   }
 </style>
 </head>
 <body>
 
-<div class="sheet">
-  <div class="frame">
+<div id="pagesWrap"><div id="pages"></div></div>
 
-    <header class="cvhead">
-      <svg viewBox="0 0 1000 210" preserveAspectRatio="none" aria-hidden="true">
-        <!-- grey top band -->
-        <polygon points="245,0 1000,0 1000,40 300,40" fill="#949494"/>
-        <!-- blue block -->
-        <rect x="0" y="0" width="330" height="210" fill="#0f6cc0"/>
-        <!-- white sweep -->
-        <path d="M0,210 C 205,208 315,58 1000,24 L1000,210 Z" fill="#ffffff"/>
-        <!-- grey arc -->
-        <path d="M0,206 C 215,204 325,74 1000,40" fill="none" stroke="#949494" stroke-width="9"/>
-        <!-- blue underline of the band -->
-        <rect x="300" y="40" width="700" height="4" fill="#0b4f96"/>
-      </svg>
-      <div class="cvmark">C.V.</div>
-      <div class="headinfo">
-        <h1 id="cvName">اسمك بالكامل</h1>
-        <p class="mobile">موبايل: <span id="cvMobile">01xxxxxxxxx</span></p>
-      </div>
-    </header>
+<!-- the CV itself; the script rebuilds it into framed A4 pages -->
+<div id="cvDoc">
 
-    <section class="sec">
-      <h2 class="bar">البيانات الشخصية</h2>
-      <div class="personal">
-        <div class="photo" id="photoBox">
-          <span class="ph">صورة<br>شخصية</span>
-        </div>
-        <div class="rows" id="personalRows"></div>
-      </div>
-    </section>
+  <header class="cvhead">
+    <svg viewBox="0 0 1000 210" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="245,0 1000,0 1000,40 300,40" fill="#949494"/>
+      <rect x="0" y="0" width="330" height="210" fill="#0f6cc0"/>
+      <path d="M0,210 C 205,208 315,58 1000,24 L1000,210 Z" fill="#ffffff"/>
+      <path d="M0,206 C 215,204 325,74 1000,40" fill="none" stroke="#949494" stroke-width="9"/>
+      <rect x="300" y="40" width="700" height="4" fill="#0b4f96"/>
+    </svg>
+    <div class="cvmark">C.V.</div>
+    <div class="headinfo">
+      <h1 id="cvName">اسمك بالكامل</h1>
+      <p class="mobile">موبايل: <span id="cvMobile">01xxxxxxxxx</span></p>
+    </div>
+  </header>
 
-    <section class="sec">
-      <h2 class="bar">المؤهل التعليمي</h2>
-      <div class="edu" id="eduRows"></div>
-    </section>
+  <section class="sec" data-atomic="1">
+    <h2 class="bar">البيانات الشخصية</h2>
+    <div class="personal">
+      <div class="photo" id="photoBox"><span class="ph">صورة<br>شخصية</span></div>
+      <div class="rows" id="personalRows"></div>
+    </div>
+  </section>
 
-    <section class="sec">
-      <h2 class="bar">اللغة</h2>
-      <ul class="bullets blue" id="langList"></ul>
-    </section>
+  <section class="sec">
+    <h2 class="bar">المؤهل التعليمي</h2>
+    <div class="edu" id="eduRows"></div>
+  </section>
 
-    <section class="sec">
-      <h2 class="bar">الخبرات</h2>
-      <ul class="bullets blue" id="expList"></ul>
-    </section>
+  <section class="sec">
+    <h2 class="bar">اللغة</h2>
+    <ul class="bullets blue" id="langList"></ul>
+  </section>
 
-    <section class="sec">
-      <h2 class="bar">الدورات التدريبية</h2>
-      <ul class="bullets blue" id="courseList"></ul>
-    </section>
+  <section class="sec">
+    <h2 class="bar">الخبرات</h2>
+    <ul class="bullets blue" id="expList"></ul>
+  </section>
 
-    <section class="sec">
-      <h2 class="bar">مهارات شخصية</h2>
-      <ul class="bullets" id="skillList"></ul>
-    </section>
+  <section class="sec">
+    <h2 class="bar">الدورات التدريبية</h2>
+    <ul class="bullets blue" id="courseList"></ul>
+  </section>
 
-    <div class="spacer"></div>
-  </div>
+  <section class="sec">
+    <h2 class="bar">مهارات شخصية</h2>
+    <ul class="bullets" id="skillList"></ul>
+  </section>
+
 </div>
 
 <p class="screen-note">دي معاينة على الشاشة. عشان تطبعها أو تحفظها PDF اضغط «طباعة / حفظ PDF» تحت، واختار «حفظ كـ PDF» من نافذة الطباعة.</p>
@@ -260,6 +251,13 @@
     exp:'اكتب خبرتك هنا (الوظيفة – الشركة – من سنة إلى سنة)',
     courses:'اسم الدورة', skills:'اكتب المهارة هنا'
   };
+
+  var pagesEl = document.getElementById('pages');
+  var wrapEl  = document.getElementById('pagesWrap');
+  var docEl   = document.getElementById('cvDoc');
+
+  var isEmbedded = (function(){ try{ return window.self !== window.top; }catch(e){ return true; } })();
+  if(isEmbedded) document.body.classList.add('embedded');
 
   function blank(){ return JSON.parse(JSON.stringify(DEFAULTS)); }
 
@@ -311,6 +309,7 @@
     if(!shown) ul.appendChild(el('li','empty', emptyHint));
   }
 
+  /* ---------------- render into the source document ---------------- */
   function render(d){
     d = normalize(d);
     var nameEl = document.getElementById('cvName');
@@ -360,22 +359,126 @@
     fillList(document.getElementById('skillList'), d.skills, HINTS.skills);
   }
 
-  window.cvRender = render;
-  render(load());
+  /* ---------------- pagination: every page carries its own frame ---------------- */
+  function stripIds(node){
+    if(node.removeAttribute) node.removeAttribute('id');
+    var kids = node.children || [];
+    for(var i=0;i<kids.length;i++) stripIds(kids[i]);
+  }
 
-  var isEmbedded = (function(){ try{ return window.self !== window.top; }catch(e){ return true; } })();
-  if(isEmbedded) document.body.classList.add('embedded');
+  function newPage(){
+    var sheet = el('div','sheet');
+    var frame = el('div','frame');
+    sheet.appendChild(frame);
+    pagesEl.appendChild(sheet);
+    return frame;
+  }
+
+  function overflows(frame){
+    return frame.scrollHeight > frame.clientHeight + 1;
+  }
+
+  function layout(){
+    pagesEl.innerHTML = '';
+    var frame = newPage();
+    var curHolder = null;
+
+    function startSection(secCls, barNode, holderTag, holderCls){
+      var sec = document.createElement('section');
+      sec.className = secCls;
+      sec.appendChild(barNode.cloneNode(true));
+      var holder = document.createElement(holderTag);
+      holder.className = holderCls;
+      sec.appendChild(holder);
+      frame.appendChild(sec);
+      curHolder = holder;
+      return sec;
+    }
+
+    Array.prototype.forEach.call(docEl.children, function(block){
+
+      // header and short fixed sections move as one piece
+      if(block.classList.contains('cvhead') || block.getAttribute('data-atomic') === '1'){
+        var whole = block.cloneNode(true);
+        stripIds(whole);
+        frame.appendChild(whole);
+        if(overflows(frame)){
+          frame.removeChild(whole);
+          frame = newPage();
+          frame.appendChild(whole);
+        }
+        curHolder = null;
+        return;
+      }
+
+      var bar = block.querySelector('.bar');
+      var holder = block.lastElementChild;
+      var secCls = block.className;
+      var holderTag = holder.tagName;
+      var holderCls = holder.className;
+
+      var sec = startSection(secCls, bar, holderTag, holderCls);
+      if(overflows(frame)){
+        frame.removeChild(sec);
+        frame = newPage();
+        startSection(secCls, bar, holderTag, holderCls);
+      }
+
+      Array.prototype.forEach.call(holder.children, function(child){
+        var c = child.cloneNode(true);
+        stripIds(c);
+        curHolder.appendChild(c);
+        if(overflows(frame)){
+          curHolder.removeChild(c);
+          frame = newPage();
+          startSection(secCls, bar, holderTag, holderCls);
+          curHolder.appendChild(c);
+        }
+      });
+    });
+
+    fit();
+  }
+
+  /* ---------------- fit the sheet to the screen ---------------- */
+  function fit(){
+    var k = (window.innerWidth <= 820 && !isEmbedded) ? Math.min(1, (window.innerWidth - 16) / 794) : 1;
+    pagesEl.style.transform = (k === 1) ? 'none' : 'scale(' + k + ')';
+    wrapEl.style.width = Math.round(794 * k) + 'px';
+    wrapEl.style.height = Math.round(pagesEl.offsetHeight * k) + 'px';
+
+    if(isEmbedded){
+      try{ window.parent.postMessage({type:'cv-pages', count: pagesEl.children.length}, location.origin); }catch(e){}
+    }
+  }
+
+  window.cvRender = function(d){ render(d); layout(); };
+
+  render(load());
+  layout();
 
   window.addEventListener('message', function(ev){
     if(ev.origin !== window.location.origin) return;
     var m = ev.data;
     if(!m || m.type !== 'cv-data') return;
-    render(m.data);
+    render(m.data); layout();
   });
 
   window.addEventListener('storage', function(ev){
-    if(ev.key === KEY) render(load());
+    if(ev.key === KEY){ render(load()); layout(); }
   });
+
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ layout(); });
+  }
+
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ layout(); }, 180);
+  });
+
+  window.addEventListener('beforeprint', function(){ layout(); });
 })();
 </script>
 </body>
