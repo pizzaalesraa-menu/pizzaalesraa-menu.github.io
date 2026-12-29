@@ -341,6 +341,7 @@
   })();
 
   var frame = document.getElementById('pvFrame');
+  var pageCount = 1;
   var saveStateEl = document.getElementById('saveState');
   var toastEl = document.getElementById('toast');
   var toastMsg = document.getElementById('toastMsg');
@@ -613,8 +614,10 @@
     var w = stage.clientWidth - 20;
     if(w <= 0) return;
     var scale = Math.min(1, w / 794);
+    var h = 1123 * pageCount;
+    f.style.height = h + 'px';
     box.style.width = (794 * scale) + 'px';
-    box.style.height = (1123 * scale) + 'px';
+    box.style.height = (h * scale) + 'px';
     f.style.transform = 'scale(' + scale + ')';
     if(window.innerWidth < 1020){
       stage.style.height = 'auto';
@@ -622,6 +625,14 @@
       stage.style.height = 'calc(100vh - 160px)';
     }
   }
+
+  window.addEventListener('message', function(ev){
+    if(ev.origin !== location.origin) return;
+    if(ev.data && ev.data.type === 'cv-pages' && ev.data.count){
+      pageCount = ev.data.count;
+      fit();
+    }
+  });
   window.addEventListener('resize', fit);
   frame.addEventListener('load', function(){ fit(); pushPreview(); });
 
